@@ -2,97 +2,28 @@
 
 ## 依赖与涉及的软件
 
-### 命令
+### 官方仓库
 
-```text
-bash
-niri
-waybar
-eww
-matugen
-mako
-makoctl
-awww
-awww-daemon
-jq
-curl
-python3
-systemctl
-systemd-run
-flock
-ss
-pkexec
-pactl
-wpctl
-nmcli
-notify-send
-gsettings
-dconf
-gdbus
-magick
-convert
-rofi
-mpv
-yazi
-vsfetch
-qutebrowser
-vimma
-kitty
-wezterm
-vim
-pcmanfm-qt
-helium
-playerctl
-cava
-swayidle
-swaylock-fancy
-swaybg
-gpu-screen-recorder
-fcitx5
-waycorner
-slurp
-cliphist
-wl-copy
-localsend
-ncaptura
-aria2c
-qbittorrent
-mpd
-feeluown
-yesplaymusic
-musicfox
-Qcm
-NeteaseCloudMusicGtk4
-dsh
-node
-ollama
+```bash
+sudo pacman -Syu --needed \
+  bash niri waybar eww matugen mako awww jq curl python \
+  systemd util-linux iproute2 polkit libnotify glib2 dconf \
+  imagemagick gtk3 gtk4 gtk-layer-shell gtk4-layer-shell \
+  python-gobject python-cairo python-psutil python-requests python-websockets \
+  nodejs libpulse wireplumber networkmanager mihomo \
+  rofi mpv yazi qutebrowser kitty wezterm vim pcmanfm-qt \
+  playerctl cava swayidle swaybg gpu-screen-recorder fcitx5 \
+  slurp cliphist wl-clipboard localsend aria2 qbittorrent \
+  mpd feeluown qcm ollama
 ```
 
-### Python
+### AUR
 
-```text
-gi
-cairo
-psutil
-requests
-websockets
-```
-
-### 系统库
-
-```text
-gtk+-3.0
-gtk4
-gtk-layer-shell-0
-gtk4-layer-shell-0
-PyGObject
-pycairo
-libnotify
-polkit
-systemd
-iproute2
-util-linux
-ImageMagick
+```bash
+paru -S --needed \
+  vsfetch waycorner ncaptura-git vimma-bin swaylock-fancy-git \
+  deepseek-harness-bin helium-browser-bin yesplaymusic-bin \
+  go-musicfox-git netease-cloud-music-gtk4
 ```
 
 ### 服务
