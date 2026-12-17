@@ -8,7 +8,7 @@ CACHE="$HOME/.cache/eww-bangumi-$category-v2.json"
 COVER_DIR="$HOME/.cache/eww-bangumi-covers"
 mkdir -p "$COVER_DIR"
 case "$category" in top|annual) TTL=21600 ;; *) TTL=3600 ;; esac
-if [ -f "$CACHE" ] && [ $(( $(date +%s) - $(stat -c %Y "$CACHE") )) -lt $TTL ]; then cat "$CACHE"; exit 0; fi
+if [ -f "$CACHE" ] && jq -e '(.items|length) > 0' "$CACHE" >/dev/null 2>&1 && [ $(( $(date +%s) - $(stat -c %Y "$CACHE") )) -lt $TTL ]; then cat "$CACHE"; exit 0; fi
 
 UA="eww-notif/1.0"
 PROXY_URL="${https_proxy:-}"
@@ -129,14 +129,19 @@ case "$category" in
 
   top|annual)
     url="https://api.bgm.tv/v0/subjects?type=2&sort=rank&limit=30"
+    basefilter='{"type":[2],"nsfw":false}'
     yfilter='{"type":[2],"tag":["百合"],"nsfw":false}'
     if [ "$category" = annual ]; then
       year=$(date -d 'last year' +%Y)
       yend=$((year + 1))
       url="$url&year=$year"
+      basefilter=$(jq -cn --arg y "$year" --arg e "$yend" '{type:[2],nsfw:false,air_date:[">=\($y)-01-01","<\($e)-01-01"]}')
       yfilter=$(jq -cn --arg y "$year" --arg e "$yend" '{type:[2],tag:["百合"],air_date:[">=\($y)-01-01","<\($e)-01-01"],nsfw:false}')
     fi
     curl_get "$url" | jq '.data // []' | jq "$normalize_results" > "$TMPD/base.json"
+    if ! jq -e 'length > 0' "$TMPD/base.json" >/dev/null 2>&1; then
+      search_subjects "$basefilter" > "$TMPD/base.json"
+    fi
     [ -s "$TMPD/base.json" ] || echo '[]' > "$TMPD/base.json"
     search_subjects "$yfilter" > "$TMPD/yuri.json"
     jq -n --slurpfile items "$TMPD/base.json" --slurpfile y "$TMPD/yuri.json" '{items:$items[0],yuri:$y[0]}' > "$TMPD/result.json"
@@ -197,9 +202,13 @@ jq '(.items, .yuri) |= map(
   "$TMPD/final.json" > "$TMPD/final-mikan.json"
 mv "$TMPD/final-mikan.json" "$TMPD/final.json"
 
-if jq -e '((.items|length) > 0) or ((.yuri|length) > 0)' "$TMPD/final.json" >/dev/null 2>&1; then
-  cp "$TMPD/final.json" "$CACHE"
-elif [ -f "$CACHE" ]; then cat "$CACHE"; exit 0
-else echo '{"items":[],"yuri":[]}' > "$CACHE"
+if jq -e '(.items|length) > 0' "$TMPD/final.json" >/dev/null 2>&1; then
+  cache_tmp="$CACHE.tmp.$$"
+  cp "$TMPD/final.json" "$cache_tmp"
+  mv -f "$cache_tmp" "$CACHE"
+elif [ -f "$CACHE" ] && jq -e '(.items|length) > 0' "$CACHE" >/dev/null 2>&1; then
+  cat "$CACHE"; exit 0
+else
+  echo '{"items":[],"yuri":[]}' > "$CACHE"
 fi
 cat "$CACHE"
