@@ -1,0 +1,38 @@
+:root {
+  /* MatugenFox 核心颜色变量 */
+  --mg-bg-0: #130d07;
+  --mg-bg-1: #19120c;
+  --mg-bg-2: #261e18;
+  --mg-bg-3: #312822;
+  --mg-bg-4: #3c332c;
+
+  --mg-text-0: #efe0d5;
+  --mg-text-1: #d5c3b6;
+  --mg-text-2: #9e8e82;
+
+  --mg-accent: #feb877;
+  --mg-accent-fg: #4b2800;
+  --mg-accent-container: #6a3b03;
+  --mg-on-accent-container: #ffdcc0;
+
+  --mg-secondary: #e2c0a5;
+  --mg-secondary-fg: #412c19;
+  --mg-border: #51443a;
+  --mg-error: #ffb4ab;
+
+  /* 兼容通用 Material 3 CSS 变量 */
+  --primary: #feb877;
+  --on-primary: #4b2800;
+  --primary-container: #6a3b03;
+  --on-primary-container: #ffdcc0;
+  --secondary: #e2c0a5;
+  --on-secondary: #412c19;
+  --surface: #19120c;
+  --on-surface: #efe0d5;
+  --surface-variant: #51443a;
+  --on-surface-variant: #d5c3b6;
+  --background: #19120c;
+  --on-background: #efe0d5;
+  --outline: #9e8e82;
+  --outline-variant: #51443a;
+}

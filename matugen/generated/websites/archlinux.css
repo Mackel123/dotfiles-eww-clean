@@ -1,0 +1,23 @@
+@-moz-document domain("archlinux.org") {
+    :not(#archnavbar *):not(a):not(code):not(input):not(#id_maintainer):not(#id_flagged):not(#qjump *):not(#id_repo *):not(#id_arch *):not(#id_setlang):not(#pkglist-search > form:nth-child(2) > fieldset:nth-child(2) > div:nth-child(2) > select:nth-child(2)):not(button):not(#pkglist-search > form:nth-child(2) > fieldset:nth-child(2) > div:nth-child(4) > select:nth-child(2)):not(#pkglist-search > form:nth-child(2) > fieldset:nth-child(2) > div:nth-child(5) > select:nth-child(2)):not(#pkglist-search > form:nth-child(2) > fieldset:nth-child(2) > div:nth-child(6) > select:nth-child(2)):not(#pkglist-search > form:nth-child(2) > fieldset:nth-child(2) > div:nth-child(7) > select:nth-child(2)):not(svg):not(svg *):not(img):not(i):not(.icon):not([class*="icon"]):not(.comments-header h3 span.text) 
+		html, body, #content, .box, table, th, td, div, p, span, li, h1, h2, h3, h4, label
+		{
+        background: var(--mg-bg-1) !important;
+        color: var(--mg-text-0) !important;
+				border-color: var(--mg-border, #444) !important;
+    }
+    code, pre, input, select {
+        background-color: var(--mg-bg-0) !important;
+        color: var(--mg-text-0) !important;
+    }
+		#brdmenu a {
+        background: var(--surface) !important;
+    }
+		a, a:visited {
+        color: var(--mg-accent) !important;
+    }
+	  #archnavbar {
+        background-color: var(--mg-bg-1) !important;
+        border-bottom: 2px solid var(--mg-accent) !important;
+    }
+}

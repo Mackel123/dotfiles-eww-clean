@@ -1,0 +1,87 @@
+(defpoll ai-log :interval "1s" :initial '[]' "~/.config/eww/scripts/ai-chat.sh read")
+(defpoll ds-balance :interval "5m" :initial '{"ok":false,"error":"Loading…"}' "~/.config/eww/scripts/deepseek-balance.sh")
+(defpoll dsh-mode :interval "5s" :initial '{"mode":"standard"}' "~/.config/eww/scripts/dsh-mode.sh current")
+(defpoll dsh-selection :interval "10s"
+  :initial '{"provider":"deepseek-account","model":"deepseek-flash","reasoningEffort":"high","modelShort":"V4.1-Flash","effortShort":"High"}'
+  "~/.config/eww/scripts/dsh_bridge.py selection")
+(defpoll dsh-approval :interval "1s"
+  :initial '{"eventId":"","toolName":"","reason":"","reasonZh":"","reasonEn":""}'
+  "~/.config/eww/scripts/dsh_approval.sh current")
+
+(defwidget ai-chat []
+  (box :class "ai-chat" :orientation "vertical" :space-evenly false :vexpand true
+    (scroll :vscroll true :hscroll false :vexpand true :hexpand true :class "ai-log"
+      (box :orientation "vertical" :space-evenly false :hexpand true
+        (for m in {ai-log}
+          (box :class "ai-row ${m.role == 'user' ? 'user' : (m.role == 'thinking' ? 'thinking' : 'ai')}"
+               :orientation "horizontal" :space-evenly false :spacing 6 :hexpand true
+            (box :hexpand true :visible {m.role == "user"})
+            (box :class "ai-avatar ai" :visible {m.role != "user"} :width 26 :height 26 :valign "end"
+              (image :class "ai-avatar-img" :path "~/.config/eww/assets/ai-avatar.png"
+                     :image-width 26 :image-height 26 :halign "center" :valign "center"))
+            (box :class "ai-bubble ${m.role == 'user' ? 'user' : (m.role == 'thinking' ? 'thinking' : 'ai')}"
+                 :orientation "vertical" :space-evenly false
+                (box :class "ai-meta" :orientation "horizontal" :space-evenly false :spacing 8
+                  (label :class "ai-sender"
+                         :text {m.role == "user" ? "You" : (m.role == "thinking" ? "DSH · thinking" : "DSH")}
+                         :hexpand true :xalign 0)
+                  (label :class "ai-time" :text {m.time ?: ""}))
+              (label :class "ai-text" :text {m.display ?: m.text} :xalign 0))
+            (box :class "ai-avatar user" :visible {m.role == "user"} :width 26 :height 26 :valign "end"
+              (image :class "ai-avatar-img" :path "~/.config/eww/assets/user-avatar.png"
+                     :image-width 26 :image-height 26 :halign "center" :valign "center"))
+            (box :hexpand true :visible {m.role != "user"})))
+        (box :class "ai-log-spacer")))
+
+    (box :class "ai-floating" :orientation "vertical" :space-evenly false
+         :hexpand true
+      (box :class "ai-title-row" :orientation "horizontal" :space-evenly false :homogeneous true :spacing 6
+        (box :class "ai-title-block" :orientation "horizontal" :space-evenly false :spacing 4 :width 198
+          (label :class "section-title ai-title" :text "󰧑 AI Chat" :xalign 0)
+          (label :class "ds-balance"
+                 :visible {ds-balance.ok == true}
+                 :text "Balance CNY ${ds-balance.total}"
+                 :tooltip "DeepSeek API balance · topped up ${ds-balance.topped_up} / granted ${ds-balance.granted}")
+          (label :class "ds-balance err"
+                 :visible {ds-balance.ok == false}
+                 :text "Balance n/a"
+                 :tooltip {ds-balance.error}))
+        (box :orientation "horizontal" :space-evenly false :spacing 2 :width 198 :valign "center"
+          (button :class "ai-model-btn" :onclick "~/.config/eww/scripts/dsh-mode.sh toggle && ~/.config/eww/scripts/ai-chat.sh clear"
+                  :tooltip "Switch DSH agent mode (clears the conversation and starts a new session)"
+                  {dsh-mode.mode == "cordis" ? "󰚩 Creator" : "󰚩 Standard"})
+          (button :class "ai-model-btn" :onclick "~/.config/eww/scripts/dsh_bridge.py next-model >/dev/null 2>&1"
+                  :tooltip "Switch DSH model" {dsh-selection.modelShort})
+          (button :class "ai-model-btn" :onclick "~/.config/eww/scripts/dsh_bridge.py next-effort >/dev/null 2>&1"
+                  :tooltip "Switch DSH reasoning effort" {dsh-selection.effortShort})
+          (box :hexpand true)
+          (button :class "ai-model-btn" :onclick "~/.config/eww/scripts/ai-chat.sh clear"
+                  :tooltip "Clear conversation and start a new DSH session" "󰆴")))
+
+      (box :class "ai-approval" :orientation "vertical" :space-evenly false
+           :visible {dsh-approval.eventId != ""}
+        (box :class "ai-approval-head" :orientation "horizontal" :space-evenly false :spacing 6
+          (label :class "ai-approval-icon nerd" :text "󰀦")
+          (label :class "ai-approval-title" :text "DSH approval required" :hexpand true :xalign 0)
+          (label :class "ai-approval-tool nerd" :text {dsh-approval.toolName}))
+        (label :class "ai-approval-reason"
+               :text {dsh-approval.reasonEn != "" ? dsh-approval.reasonEn : dsh-approval.reason}
+               :wrap true :xalign 0 :limit-width 58)
+        (box :class "ai-approval-actions" :orientation "horizontal" :space-evenly false :spacing 6
+          (button :class "ai-approval-btn reject"
+                  :onclick "~/.config/eww/scripts/dsh_approval.sh answer rejected" "Reject")
+          (button :class "ai-approval-btn allow"
+                  :onclick "~/.config/eww/scripts/dsh_approval.sh answer allowed-once" "Allow once")))
+
+      (box :class "ai-input-row" :orientation "horizontal" :space-evenly false :height 30
+        (overlay :class "ai-input-wrap" :hexpand true
+          (input :class "ai-input" :value ai-input
+                 :hexpand true
+                 :onchange "eww update ai-input={}"
+                 :onaccept "~/.config/eww/scripts/ai-chat.sh send '${ai-input}' && eww update ai-input=''")
+          (label :class "ai-placeholder"
+                 :visible {ai-input == ""}
+                 :text "Type a message…"
+                 :halign "start" :valign "center"))
+        (button :class "ai-send nerd"
+                :onclick "~/.config/eww/scripts/ai-chat.sh send '${ai-input}' && eww update ai-input=''" "󰌑")))))

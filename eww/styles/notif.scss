@@ -1,0 +1,168 @@
+@import "../panel-colors";
+
+.notif-group-head {
+  padding: 5px 10px 2px;
+}
+
+.notif-group-head .section-title { padding: 0; }
+
+.group-clear-btn {
+  min-height: 0;
+  padding: 2px 6px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: $panel_text_muted;
+  font-size: 9px;
+}
+.group-clear-btn:hover {
+  background-color: rgba($panel_error, 0.15);
+  color: $panel_error;
+  border-color: rgba($panel_error, 0.45);
+}
+
+.notif-scroll {
+  padding: 0;
+  background-color: transparent;
+}
+
+.notif-item {
+  background-color: $panel_surface;
+  border: 1px solid rgba($panel_outline, 0.40);
+  border-radius: 0;
+  padding: 9px 10px 8px;
+  margin-bottom: 5px;
+}
+
+.notif-item.urgent { border-left: 3px solid $panel_urgent; }
+
+.notif-main-btn {
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+.notif-main-btn:hover { background-color: rgba($panel_surface_high, 0.55); }
+
+.notif-summary {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: $panel_text_strong;
+}
+.notif-app {
+  font-size: 9px;
+  font-weight: 600;
+  color: $panel_accent;
+  letter-spacing: 0.2px;
+}
+.notif-body {
+  font-size: 10.5px;
+  color: $panel_text_muted;
+  margin-top: 3px;
+}
+.notif-group-control { margin-top: 5px; }
+.notif-group-toggle {
+  min-height: 0;
+  padding: 2px 7px;
+  background-color: rgba($panel_accent, 0.10);
+  border: 1px solid rgba($panel_accent, 0.28);
+  border-radius: 0;
+  color: $panel_accent;
+  font-size: 9px;
+  font-weight: 600;
+}
+.notif-group-toggle:hover {
+  background-color: rgba($panel_accent, 0.20);
+  border-color: rgba($panel_accent, 0.50);
+}
+.notif-actions { margin-top: 6px; }
+
+.na {
+  min-height: 0;
+  background-color: $panel_surface_high;
+  color: $panel_text;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  padding: 4px 8px;
+  font-size: 10.5px;
+  margin-right: 0;
+}
+
+.na:hover { background-color: $panel_surface_highest; }
+
+.na.primary {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  border-color: $panel_accent;
+  font-weight: 600;
+}
+
+.notif-empty { padding: 32px 0; }
+.notif-empty label {
+  font-size: 11px;
+  color: $panel_text_muted;
+}
+
+
+.notif-toolbar {
+  padding: 2px 8px 2px;
+  min-height: 26px;
+}
+
+/* Search, filter chips, screenshot thumbnails and real app icons. */
+.notif-search-row {
+  padding: 4px 10px 0;
+  min-height: 30px;
+}
+.notif-search-icon { color: $panel_text_muted; font-size: 12px; }
+.notif-search-input {
+  min-height: 24px;
+  padding: 3px 7px;
+  font-size: 10px;
+  background-color: $panel_surface;
+  color: $panel_text;
+  border: 1px solid rgba($panel_outline, 0.35);
+  border-radius: 0;
+}
+.notif-search-input:focus { border-color: $panel_accent; }
+.notif-search-clear {
+  min-height: 0;
+  padding: 2px 5px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  color: $panel_text_muted;
+}
+.notif-search-clear:hover { color: $panel_accent; background-color: $panel_surface_high; }
+.notif-filter-row { padding: 4px 10px 3px; }
+.notif-filter-btn {
+  min-height: 0;
+  padding: 2px 8px;
+  background-color: $panel_surface;
+  border: 1px solid rgba($panel_outline, 0.35);
+  border-radius: 0;
+  color: $panel_text_muted;
+  font-size: 9px;
+  font-weight: 600;
+}
+.notif-filter-btn:hover { background-color: $panel_surface_high; color: $panel_text; }
+.notif-filter-btn.active {
+  background-color: $panel_accent;
+  border-color: $panel_accent;
+  color: $panel_on_accent;
+}
+.notif-icon-img { min-width: 20px; min-height: 20px; margin-right: 4px; }
+.notif-thumb {
+  margin-top: 6px;
+  border: 1px solid rgba($panel_outline, 0.40);
+  background-color: $panel_surface_high;
+}
+
+.notif-search-wrap { min-height: 24px; }
+.notif-search-placeholder {
+  color: $panel_text_muted;
+  font-size: 10px;
+  padding-left: 8px;
+}

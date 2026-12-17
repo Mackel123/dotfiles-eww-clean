@@ -1,0 +1,354 @@
+{
+	"layer":"top",
+	"position":"top",
+	"height":30,
+	"spacing":0,
+	"modules-left":[
+		 "custom/launcher",
+		 "custom/finder",
+		 "niri/workspaces",
+		 "niri/window",
+		 "custom/pacman",
+		 "disk",
+		 "custom/downloads",
+		 "custom/ncaptura-shot",
+		 "custom/ncaptura-ocr",
+		 "custom/ncaptura-translate"
+	 ],
+	 "modules-center":[
+		 "custom/wayves"
+	 ],
+	 "modules-right":[
+		 "tray",
+		 "custom/lyrics",
+		 "privacy",
+		 "pulseaudio",
+		 "custom/music",
+		 "custom/leftbracket",
+		 "cpu",
+		 "cpu_graph",
+		 "memory",
+		 "custom/gpu",
+		 "custom/rightbracket",
+		 "network",
+		 "custom/weather",
+		 "gamemode",
+		 "custom/clock",
+		 "custom/eww-panel"
+	 ],
+	  "niri/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{icon}",
+    "format-icons": {
+      "terminal":"",
+      "browser":"󱫋",
+			"filemanager":"",
+      "code":"󰨞",
+      "media":"󰤛",
+      "editor":"",
+      "chat":"",
+      "book":"",
+      "systemsettings":"",
+			"active": "󰄯",
+      "focused": ""
+    }
+	},
+  "niri/window": {
+    "format": "{}",
+    "max-length": 30,
+    "all-outputs" : true,
+    "offscreen-css" : true,
+    "offscreen-css-text": "(inactive)",
+    "rewrite": {
+				"^(.*)(— Mozilla Firefox)$": "  $1",
+				"^(.*)(- Helium)$": "󰖟 $1",
+				"^(.*)(- qutebrowser)$": "󰊯 $1",
+				"Mozilla Firefox": " ",
+        "~(.*)": "> [$1]",
+				"vim": " ",
+				"vim (.*)": " $1",
+				"nvim (.*)": " $1",
+				"nvim": " ",
+				"ranger:(.*)": " $1",
+				"kitty:(.*)": " $1",
+				"yazi:(.*)": " $1",
+				"rmpc": " ",
+				"ncmpcpp": " ",
+				"^(.*) \\[fooyin\\]":"󱍚 $1",
+				"fooyin":"󱍚 ",
+				"(.*) - mpv":"󰎁 $1"
+    }
+	},
+   "custom/launcher":{
+     "format": "  ",
+		 "on-click" : "~/.config/rofi/bin/launcher.sh"
+	 },
+	 "custom/finder":{
+		 "format": "  ",
+		 "on-click": "~/.config/rofi/bin/finder.sh"
+	 },
+
+	 "cpu": {
+		 "interval": 5,
+		 "format": "  {usage}%",
+		 "on-click": "kitty htop"
+	 },
+	 "cpu_graph": {
+		 "interval": 5,
+		 "width": 45,
+		 "graph_type": "line"
+	 },
+	 "memory": {
+      "interval": 5,
+			"format": " {percentage}%"
+	 },
+   "custom/gpu": {
+     "format": "{}",
+     "return-type": "json",
+     "interval": 5,
+     "exec": "~/.config/niri/waybar/modules/waybar-gpu.py",
+     "on-click": "kitty -e nvtop"
+   },
+	 "network": {
+    	"format": "{ifname}",
+    	"format-ethernet": "[  {bandwidthUpBits}  {bandwidthDownBits}]",
+    	"format-disconnected": "󰣼 ",
+    	"tooltip-format": "{ipaddr}  {bandwidthUpBits}  {bandwidthDownBits}",
+    	"format-linked": "󰈁 {ifname} (No IP)",
+    	"tooltip-format-ethernet": "{ifname}  {ipaddr} ",
+    	"tooltip-format-disconnected": "󰌙 Disconnected",
+    	"max-length": 30,
+    	"format-icons": [
+    		"󰤯", "󰤟", "󰤢", "󰤥", "󰤨"
+	    ],
+	    "on-click-right": "networkmanager_dmenu"
+	 },
+//	 "mpd": {
+//      "format":"[{elapsedTime:%M:%S}|{totalTime:%M:%S}] {stateIcon} {album} - {title} ",
+//			"format-disconnected": "󰣼 ",
+//			"format-stopped": "{consumeIcon}{randomIcon}{repeatIcon}{singleIcon}Stopped ",
+//      "interval": 10,
+//      "consume-icons": {
+//         "on": " "     },
+//      "random-icons": {
+//        "off": "<span color=\"#a3be8c\"></span> ", // Icon grayed out when "random" is off
+//        "on": " "
+//         },
+//      "repeat-icons": {
+//        "on": " "
+//        },
+//      "single-icons": {
+//        "on": "1 "
+//        },
+//      "state-icons": {
+//        "paused": "",
+//        "playing": ""
+//        },
+//			"album-len": 4,
+//			"title-len": 15,
+//			"artist-len": 3,
+//			"max-length": 40,
+//      "tooltip-format": "MPD (connected)",
+//      "tooltip-format-disconnected": "MPD (disconnected)",
+//			"on-click-right": "kitty rmpc",
+//			"on-click": "mpc toggle"
+//	 },
+  
+   "custom/eww-panel": {
+     "format": "{}",
+     "return-type": "json",
+     "interval": 2,
+     "tooltip": true,
+     "exec": "~/.config/eww/scripts/panel-waybar.sh status",
+     "on-click": "~/.config/eww/scripts/panel-waybar.sh toggle",
+   },
+
+   "custom/clock": {
+     "exec": "~/.config/niri/waybar/modules/calendar_todo.py",
+     "return-type": "json",
+     "interval": 10,
+		 "escape": false,
+     "on-click": "~/.config/niri/waybar/modules/calendar_todo.py toggle_alt && pkill -RTMIN+8 waybar",
+     "on-click-right": "~/.config/niri/waybar/modules/calendar_todo.py toggle_mode && pkill -RTMIN+8 waybar",
+     "on-click-middle": "kitty -e vim ~/.config/niri/waybar/todo.md",
+		 "on-scroll-up": "~/.config/niri/waybar/modules/calendar_todo.py scroll_up && pkill -RTMIN+8 waybar",
+     "on-scroll-down": "~/.config/niri/waybar/modules/calendar_todo.py scroll_down && pkill -RTMIN+8 waybar"
+   },
+
+	 "tray" : {
+		 "icon-size": 13,
+		 "spacing" : 10,
+		 "show-passive-items":true,
+		 "icons": {
+			 "spotify": false
+		 }
+	 },
+   
+   "pulseaudio": {
+       "format": "{volume}% {icon}",
+       "format-bluetooth": "{volume}% {icon}",
+       "format-muted": "",
+       "format-icons": {
+           "alsa_output.pci-0000_00_1f.3.analog-stereo": "  ",
+           "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "  ",
+           "headphone": " ",
+           "hands-free": " ",
+           "headset": " ",
+           "phone": " ",
+           "phone-muted": " ",
+           "portable": " ",
+           "car": " ",
+           "default": ["", " "]
+       },
+       "scroll-step": 1,
+       "on-click": "pavucontrol",
+       "ignored-sinks": ["Easy Effects Sink"]
+   },
+	 "disk": {
+		 "interval": 5,
+		 "format": "{percentage_free}% [{used}]",
+		 "path": "/",
+		 "on-click": "kitty ncdu"
+	 },
+	  "custom/weather": {
+     "format": "{}",
+     "tooltip": true,
+     "interval": 600,
+     "exec": "~/.config/niri/waybar/modules/weather.py",
+     "return-type": "json",
+     "escape": false,
+     "markup": "pango"
+   },
+   "privacy": {
+   	"icon-spacing": 4,
+   	"icon-size": 13,
+   	"transition-duration": 250,
+   	"modules": [
+   		{
+   			"type": "screenshare",
+   			"tooltip": true,
+   			"tooltip-icon-size": 24
+ 		},
+ 		{
+ 			"type": "audio-out",
+   			"tooltip": true,
+   			"tooltip-icon-size": 24
+ 		},
+ 		{
+ 			"type": "audio-in",
+  			"tooltip": true,
+   			"tooltip-icon-size": 24
+   		},
+   		{
+   			"type": "location",
+   			"icon-name": "location-services-active-symbolic"
+   		}
+   	],
+   	"ignore-monitor": true,
+   	"ignore": [
+   		{
+   			"type": "audio-in",
+   			"name": "cava"
+   		}
+   	]
+   },
+   "custom/wayves":{
+   		"format": "{}",
+   		"exec": "python ~/.config/hypr/scripts/wayves/wayves.py -o cava -i cava -a cava",
+   		"tooltip":false
+   	},
+   "custom/pacman": {
+       "format": "{icon}{0}",
+       "return-type": "json",
+       "format-icons": {
+          "pending-updates": " ",
+          "updated": " "
+        },
+        "exec-if": "which waybar-updates",
+        "exec": "waybar-updates"
+      },
+  "custom/lyrics": {
+    "return-type": "json",
+    "format": "{icon} {0}",
+    "hide-empty-text": true,
+		"max-length": 30,
+    "format-icons": {
+      "playing": "",
+      "paused": "",
+      "lyric": "",
+      "music": "󰝚",
+      "no_lyric": "",
+      "getting": ""
+     },
+    "exec-if": "which waybar-lyric",
+    "exec": "waybar-lyric --quiet",
+    "on-click": "waybar-lyric play-pause"
+   },
+//	 "custom/music": {
+//    "format": "{}",
+//    "return-type": "json",
+//		"max-length": 30,
+//    "exec": "waybar-module-music -m --effect-speed 150 -a 10 -t 15 ",
+//		"on-click": "kitty -e rmpc",
+//		"on-click-right": "playerctl play-pause"
+//  },
+  "custom/music": {
+      "exec": "~/.config/niri/waybar/modules/waybar-music-ascii.py",
+      "return-type": "json",
+			"interval" : 2.0,
+      "format" : "{}",
+      "max-length" : 50,
+			"tooltip" : true,
+			"markup":"pango",
+      "on-click-right" : "kitty -e rmpc", // 如果你用的是 alacritty 或 foot，请替换终端命令
+      "on-click" : "playerctl play-pause",
+			"on-scroll-up" : "playerctl next",
+			"on-scroll-down" : "playerctl previous"
+  },
+	"custom/ncaptura-shot": {
+		"format": " ",
+		"on-click": "ncaptura screenshot region",
+		"on-click-right":"ncaptura"
+	},
+	"custom/ncaptura-ocr":{
+		"format": "󱄺 ",
+		"on-click": "ncaptura ocr",
+		"on-click-right" : "ncaptura translate region"
+	},
+	"custom/ncaptura-translate":{
+		"format": "󰊿 ",
+		"tooltip": true,
+		"tooltip-format": "翻译：左键输入 / 右键截图 / 中键划词",
+		"on-click": "ncaptura translate input",
+		"on-click-right": "ncaptura translate region",
+		"on-click-middle": "ncaptura translate selection"
+	},
+  "gamemode": {
+  	"format": "{glyph}",
+  	"format-alt": "{glyph} {count}",
+  	"glyph": "󰊴 ",
+  	"hide-not-running": true,
+  	"use-icon": false,
+  	"icon-spacing": 4,
+  	"icon-size": 20,
+  	"tooltip": true,
+  	"tooltip-format": "Games running: {count}"
+  },
+	"custom/leftbracket": {
+		"format": "[",
+		"tooltip": false
+	},
+  "custom/rightbracket": {
+		"format": "]",
+		"tooltip": false
+	},
+	"custom/downloads": {
+		"exec":"~/.config/niri/waybar/modules/waybar-download.py",
+		"return-type":"json",
+		"interval":2,
+		"tooltip": true,
+		"markup": "pango",
+		"on-click":"qbittorrent"
+	}
+}

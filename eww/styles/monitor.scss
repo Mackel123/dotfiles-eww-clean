@@ -1,0 +1,107 @@
+@import "../panel-colors";
+
+.left-page {
+  padding: 4px 8px 10px;
+}
+
+scroll.notif-scroll {
+  background-color: transparent;
+}
+
+.sysmon {
+  margin-top: 6px;
+  padding: 8px 10px 9px;
+  background-color: $panel_surface_low;
+  border: 1px solid rgba($panel_outline, 0.40);
+  border-radius: 0;
+}
+
+.sysmon .section-title {
+  padding: 0 0 3px;
+}
+
+.sysmon-metrics {
+  margin-top: 1px;
+  margin-bottom: 4px;
+}
+
+.metric-name {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: $panel_text;
+}
+
+.metric-val {
+  font-size: 11px;
+  font-weight: 700;
+  color: $panel_accent;
+}
+
+.sysmon-bars {
+  margin-top: 2px;
+}
+
+.metric-bar {
+  min-height: 7px;
+}
+
+.metric-track {
+  min-height: 7px;
+  background-color: $panel_surface_high;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0px,
+    transparent 4px,
+    rgba($panel_bg, 0.92) 4px,
+    rgba($panel_bg, 0.92) 6px
+  );
+}
+
+.metric-fill {
+  min-height: 7px;
+  background-color: $panel_accent;
+  background-image: repeating-linear-gradient(
+    to right,
+    $panel_accent 0px,
+    $panel_accent 4px,
+    transparent 4px,
+    transparent 6px
+  );
+}
+
+.metric-fill.gpu {
+  background-color: #b7c4dd;
+  background-image: repeating-linear-gradient(
+    to right,
+    #b7c4dd 0px,
+    #b7c4dd 4px,
+    transparent 4px,
+    transparent 6px
+  );
+}
+
+.metric-fill.mem {
+  background-color: $panel_urgent;
+  background-image: repeating-linear-gradient(
+    to right,
+    $panel_urgent 0px,
+    $panel_urgent 4px,
+    transparent 4px,
+    transparent 6px
+  );
+}
+
+.top-procs {
+  margin-top: 4px;
+}
+
+.proc-name {
+  font-size: 11px;
+  color: $panel_text;
+}
+
+.proc-val {
+  font-size: 11px;
+  font-weight: 600;
+  color: $panel_accent;
+}

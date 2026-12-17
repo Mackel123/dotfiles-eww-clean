@@ -1,0 +1,310 @@
+@import "../panel-colors";
+
+.right-page {
+  padding: 8px 8px 10px;
+}
+
+.ctrl-col {
+  min-width: 0;
+}
+
+.ctrl-item {
+  background-color: $panel_surface;
+  border: 1px solid rgba($panel_outline, 0.40);
+  border-radius: 0;
+  margin-bottom: 6px;
+}
+
+.ctrl-head {
+  background-color: $panel_surface;
+  padding: 0 0 0 9px;
+  min-height: 36px;
+  border-radius: 0;
+}
+
+.ctrl-head.active { background-color: $panel_accent; }
+.ctrl-head.active .ctrl-label,
+.ctrl-head.active .ctrl-icon,
+.ctrl-head.active .ctrl-arrow { color: $panel_on_accent; }
+
+.ctrl-main {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  min-height: 36px;
+}
+
+.ctrl-icon {
+  font-size: 14px;
+  color: $panel_text;
+  min-width: 18px;
+  margin-right: 8px;
+}
+
+.ctrl-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: $panel_text;
+}
+
+.ctrl-arrow-btn {
+  background-color: transparent;
+  border: none;
+  border-left: 1px solid rgba($panel_outline, 0.35);
+  border-radius: 0;
+  padding: 0 7px;
+  min-width: 30px;
+  min-height: 36px;
+}
+
+.ctrl-arrow-btn:hover { background-color: $panel_surface_high; }
+.ctrl-head.active .ctrl-arrow-btn:hover { background-color: $panel_accent_strong; }
+
+.ctrl-arrow {
+  color: $panel_text_muted;
+  font-size: 12px;
+}
+
+.ctrl-options {
+  background-color: $panel_bg;
+  border-top: 1px solid rgba($panel_outline, 0.35);
+  padding: 4px;
+}
+
+.ctrl-opt {
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 5px 8px;
+  color: $panel_text_muted;
+  font-size: 10.5px;
+}
+
+.ctrl-opt:hover {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  font-weight: 600;
+}
+
+
+.quick-tools {
+  margin: 2px 0 8px;
+}
+
+.quick-tool {
+  background-color: $panel_surface;
+  border: 1px solid rgba($panel_outline, 0.40);
+  border-radius: 0;
+  color: $panel_text;
+  min-height: 32px;
+  padding: 3px 0;
+}
+
+.quick-tool:hover {
+  background-color: $panel_surface_high;
+}
+
+.quick-tool label {
+  color: $panel_text;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.quick-tool .nerd {
+  color: $panel_text_muted;
+  font-size: 13px;
+  font-weight: normal;
+}
+
+
+.ctrl-net-head {
+  color: $panel_text_muted;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 6px 8px 2px;
+}
+
+.ctrl-net-conn {
+  color: $panel_text;
+  font-size: 10.5px;
+  padding: 0 8px 4px;
+}
+
+
+.notif-icon {
+  color: $panel_text_muted;
+  font-size: 13px;
+  margin-right: 6px;
+}
+
+.ls-empty {
+  color: $panel_text_muted;
+  font-size: 9.5px;
+  padding: 5px 8px;
+}
+
+/* Quick controls: audio output/volume and power profile. */
+.audio-head,
+.performance-head {
+  background-color: $panel_surface;
+  padding: 0 0 0 9px;
+  min-height: 36px;
+}
+
+.audio-mute-btn {
+  background-color: transparent;
+  border: none;
+  border-left: 1px solid rgba($panel_outline, 0.35);
+  padding: 0 10px;
+  min-height: 36px;
+  color: $panel_text_muted;
+}
+.audio-mute-btn:hover { background-color: $panel_surface_high; color: $panel_accent; }
+
+.audio-options {
+  background-color: $panel_bg;
+  border-top: 1px solid rgba($panel_outline, 0.35);
+  padding: 4px;
+}
+.audio-section {
+  color: $panel_text_muted;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 4px 8px 2px;
+}
+.audio-sink {
+  min-height: 0;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 5px 8px;
+  color: $panel_text;
+}
+.audio-sink:hover { background-color: $panel_surface; }
+.audio-sink.active {
+  background-color: $panel_surface_high;
+  border-color: rgba($panel_accent, 0.45);
+}
+.audio-radio { color: $panel_accent; font-size: 10px; min-width: 12px; }
+.audio-sink-name { font-size: 10.5px; font-weight: 600; color: $panel_text; }
+.audio-sink-detail { font-size: 9px; color: $panel_text_muted; }
+.audio-empty { font-size: 9px; color: $panel_text_muted; padding: 4px 8px; }
+.audio-volume { padding: 4px 8px 3px; }
+.audio-scale { margin: 0 3px; }
+.audio-scale trough {
+  background-color: $panel_surface_high;
+  border: none;
+  border-radius: 0;
+  min-height: 4px;
+}
+.audio-scale highlight {
+  background-color: $panel_accent;
+  border: none;
+  border-radius: 0;
+  min-height: 4px;
+}
+.audio-scale slider {
+  background-color: $panel_accent;
+  border: 1px solid $panel_accent;
+  border-radius: 999px;
+  min-width: 11px;
+  min-height: 11px;
+}
+.audio-percent { font-size: 10px; font-weight: 600; color: $panel_text; min-width: 30px; }
+
+.performance-head { padding-right: 9px; }
+.performance-current { font-size: 9px; color: $panel_text_muted; padding-right: 8px; }
+.performance-segments { padding: 6px 8px 2px; }
+.performance-seg {
+  min-height: 0;
+  padding: 5px 2px;
+  background-color: $panel_surface;
+  border: 1px solid rgba($panel_outline, 0.35);
+  border-radius: 0;
+  color: $panel_text_muted;
+}
+.performance-seg:hover { background-color: $panel_surface_high; color: $panel_text; }
+.performance-seg.active {
+  background-color: $panel_accent;
+  border-color: $panel_accent;
+  color: $panel_on_accent;
+  font-weight: 700;
+}
+.performance-seg label { font-size: 9px; }
+.performance-seg.active label { color: $panel_on_accent; }
+.performance-note {
+  color: $panel_text_muted;
+  font-size: 8.5px;
+  padding: 0 9px 6px;
+}
+
+/* Collapsible Audio/Performance headers. */
+.audio-head,
+.performance-head { padding: 0; }
+.ctrl-item.audio-card,
+.ctrl-item.performance-card { margin-bottom: 6px; }
+.audio-head-main,
+.performance-head-main {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0 0 0 9px;
+  min-height: 36px;
+}
+.audio-head-main:hover,
+.performance-head-main:hover { background-color: $panel_surface_high; }
+.audio-head-value {
+  font-size: 9.5px;
+  color: $panel_text_muted;
+  padding: 0 8px;
+}
+.performance-head .performance-current { padding-right: 8px; }
+.audio-mute-btn { min-height: 36px; }
+.ctrl-arrow-btn { min-height: 36px; }
+
+/* Inline mute control in the expanded audio detail. */
+.audio-mute-inline {
+  min-height: 0;
+  padding: 2px 6px;
+  background-color: transparent;
+  border: 1px solid rgba($panel_outline, 0.35);
+  border-radius: 0;
+  color: $panel_text_muted;
+}
+.audio-mute-inline:hover {
+  background-color: $panel_surface_high;
+  color: $panel_accent;
+}
+
+/* Per-application volume rows inside the Audio card. */
+.audio-app-list {
+  border-top: 1px solid rgba($panel_outline, 0.35);
+  padding: 4px 8px 5px;
+}
+.audio-app {
+  border-top: 1px solid rgba($panel_outline, 0.18);
+  padding: 5px 0 3px;
+}
+.audio-app-head { min-height: 24px; }
+.audio-app-name { font-size: 10px; font-weight: 600; color: $panel_text; }
+.audio-app-media { font-size: 8.5px; color: $panel_text_muted; }
+.audio-app-percent { font-size: 9.5px; font-weight: 600; color: $panel_text; min-width: 28px; }
+.audio-app-mute {
+  min-height: 0;
+  padding: 1px 5px;
+  background-color: transparent;
+  border: 1px solid rgba($panel_outline, 0.35);
+  border-radius: 0;
+  color: $panel_text_muted;
+}
+.audio-app-mute:hover { background-color: $panel_surface_high; color: $panel_accent; }
+.audio-app-scale { margin: 0 1px; }
+
+/* Small status note for active timed DND. */
+.ctrl-opt-note {
+  padding: 3px 10px;
+  font-size: 9px;
+  color: $panel_text_muted;
+}

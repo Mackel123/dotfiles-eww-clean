@@ -1,0 +1,145 @@
+@import "../panel-colors";
+
+.wp-tabs {
+  border-bottom: 1px solid $panel_outline_variant;
+  margin-bottom: 6px;
+}
+
+.wp-tab {
+  min-height: 0;
+  padding: 5px 0;
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: $panel_text_muted;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.wp-tab:hover { color: $panel_text; }
+
+.wp-tab.on {
+  background-color: transparent;
+  color: $panel_accent;
+  border-bottom-color: $panel_accent;
+}
+
+.wp-viewer { margin-bottom: 6px; }
+
+.wp-nav {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text;
+  font-size: 12px;
+}
+
+.wp-nav:hover { background-color: $panel_surface_high; color: $panel_accent; }
+
+.wp-preview {
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  margin: 0 4px;
+}
+
+.wp-name {
+  min-height: 0;
+  margin: 0;
+  padding: 3px 4px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  color: $panel_text;
+  font-size: 10px;
+}
+
+.wp-name:hover {
+  background-color: $panel_surface_high;
+  color: $panel_accent;
+}
+
+.wp-name-text { font-size: 10px; }
+
+.wp-name-input {
+  min-height: 0;
+  margin: 0;
+  padding: 3px 5px;
+  background-color: $panel_bg;
+  border: 1px solid $panel_accent;
+  border-radius: 0;
+  color: $panel_text;
+  font-size: 10px;
+}
+
+.wp-name-cancel {
+  min-height: 0;
+  margin: 0;
+  padding: 3px 6px;
+  background-color: $panel_surface_high;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text;
+  font-size: 10px;
+}
+
+.wp-meta {
+  font-size: 9px;
+  color: $panel_text_muted;
+  padding: 0 4px 3px;
+}
+
+.wp-actions { margin-top: 2px; }
+
+.wp-action {
+  min-height: 0;
+  padding: 5px 6px;
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.wp-action:hover { background-color: $panel_surface_high; }
+
+.wp-action.primary {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  border-color: $panel_accent;
+  font-weight: 700;
+}
+
+
+.wp-download {
+  padding: 3px 6px 2px;
+}
+.wp-download-label {
+  font-size: 9px;
+  color: $panel_text_muted;
+}
+.wp-download-pct {
+  font-size: 9px;
+  color: $panel_accent;
+}
+.wp-progress {
+  min-height: 4px;
+  margin-top: 2px;
+}
+.wp-progress trough {
+  background-color: $panel_surface_high;
+  border: none;
+  border-radius: 0;
+  min-height: 4px;
+}
+.wp-progress progress {
+  background-color: $panel_accent;
+  border: none;
+  border-radius: 0;
+  min-height: 4px;
+}

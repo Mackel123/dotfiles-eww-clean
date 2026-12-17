@@ -1,0 +1,123 @@
+@import "../panel-colors";
+
+.music-card {
+  background-color: #1c1c1e;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.32);
+  margin: 10px 0 0;
+  padding: 10px 12px 8px;
+}
+
+.music-top {
+  min-height: 24px;
+}
+
+.music-source {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  border-radius: 999px;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 2px 7px;
+}
+
+.music-source label {
+  font-size: 8.5px;
+  font-weight: 600;
+}
+
+.music-source .nerd { font-size: 12px; }
+
+.music-device {
+  background-color: rgba($panel_accent, 0.26);
+  border: 1px solid rgba($panel_accent, 0.55);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 9.5px;
+  padding: 2px 8px;
+}
+
+.music-device label {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.music-main {
+  margin-top: 6px;
+  min-height: 80px;
+}
+
+.music-title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.music-artist {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10.5px;
+  margin-top: 1px;
+}
+
+.music-lyrics {
+  margin-top: 4px;
+}
+
+.music-lyric {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 9.5px;
+  min-height: 13px;
+}
+
+.music-lyric.active {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.music-controls {
+  margin-top: 4px;
+  padding: 0;
+}
+
+.music-buttons {
+  margin-top: 1px;
+}
+
+.mc-btn {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  min-height: 0;
+  padding: 2px 0;
+}
+
+.mc-btn:hover {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+.music-progress {
+  min-height: 3px;
+  margin-bottom: 2px;
+}
+
+.music-progress trough {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: none;
+  border-radius: 2px;
+  min-height: 3px;
+}
+
+.music-progress progress {
+  background-color: $panel_accent;
+  border: none;
+  border-radius: 2px;
+  min-height: 3px;
+}

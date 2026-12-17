@@ -1,0 +1,372 @@
+;; 菜单设置
+(defpoll desktop_items :interval "5s" :initial "[]" "~/.config/eww/scripts/scan_desktop.py")
+(defvar selected_b64 "")
+(defvar selected_list "[]")
+
+(defwidget desktop_icon_grid []
+  (box :class "desktop-canvas"
+       :orientation "vertical"
+       :space-evenly false
+       :halign "start"
+       :valign "start"
+    (for item in desktop_items
+      (button :class "icon-item ${arraylength(search(selected_list, item.b64)) > 0 ? 'selected' : ''}"
+              :onclick "~/.config/eww/scripts/launch.py ${item.b64} &"
+              :onmiddleclick "~/.config/eww/scripts/select_helper.py toggle ${item.b64} &"
+              :onrightclick "~/.config/eww/scripts/bg_menu.py icon ${item.b64} ${item.menu_y} &"
+        (box :orientation "vertical"
+             :space-evenly false
+             :halign "center"
+          (image :class "icon-img"
+                 :visible {item.icon != "" && item.icon != "null"}
+                 :path "${item.icon ?: ""}"
+                 :image-width 48
+                 :image-height 48)
+          (label :class "icon-label"
+                 :text "${item.name}"
+                 :limit-width 20
+                 :wrap true))))))
+
+(defwindow desktop_icons
+  :monitor 0
+  :stacking "bottom"
+  :exclusive false
+  :focusable "none"
+  :namespace "eww-desktop-icons"
+  :geometry (geometry :x "32px"
+                      :y "32px"
+                      :width "140px"
+                      :height "90%"
+                      :anchor "top left")
+  (desktop_icon_grid))
+
+;; 手柄数据轮询
+(defpoll gamepad_data :interval "2s"
+  :initial '{"connected": false, "icon": "", "model": "", "battery": "", "conn": "", "mode": "", "game": ""}'
+  `python3 ~/.config/eww/scripts/gamepad.py`)
+
+;; System Monitor器数据轮询
+(defpoll sys_data :interval "2s"
+  :initial '{"os_name": "Arch Linux", "cpu_model": "...", "gpu_model": "...", "ram_spec": "...", "cpu_pct": 0, "cpu_bar": 0, "cpu_temp": 0, "mem_pct": 0, "mem_bar": 0, "mem_str": "0/0G", "gpu_pct": 0, "gpu_bar": 0, "gpu_watt": 0, "vram_str": "0/0G", "gpu_temp": 0, "disk_pct": 0, "disk_str": "0%", "down_str": "0K/s", "up_str": "0K/s", "has_warning": false, "warning_text": ""}'
+  `python3 ~/.config/eww/scripts/sys_monitor.py`)
+
+;; 上半部分：手柄状态卡片（严格拦截空 icon 路径，防止Open空文件报错）
+(defwidget gamepad_card []
+  (box :class "gamepad-container"
+       :orientation "vertical"
+       :space-evenly false
+    (box :class "gamepad-icon"
+         :halign "center"
+         :visible {gamepad_data.icon != "" && gamepad_data.icon != "null"}
+      (image :path "${gamepad_data.icon ?: "~/.config/eww/assets/gamepad.png"}"
+             :image-width 200
+             :image-height 200))
+    (box :class "gamepad-info"
+         :orientation "vertical"
+         :halign "fill"
+         :space-evenly false
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon"        :halign "start" :text "")
+        (label :class "info-title"     :halign "start" :limit-width 28 :text "${gamepad_data.model}"))
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon"        :halign "start" :text "")
+        (label :class "info-line"      :halign "start" :limit-width 28 :text "${gamepad_data.battery} (${gamepad_data.conn})"))
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon"        :halign "start" :text "")
+        (label :class "info-line"      :halign "start" :limit-width 28 :text "${gamepad_data.mode}"))
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon"        :halign "start" :text "")
+        (label :class "info-game"      :halign "start" :limit-width 28 :text "${gamepad_data.game}")))))
+
+;; 下半部分：System Monitor器卡片
+(defwidget sys_monitor_card []
+  (box :class "sys-container"
+       :orientation "vertical"
+       :space-evenly false
+    (box :class "sys-header-row" :orientation "horizontal" :space-evenly false
+      (label :class "hw-icon"    :halign "start" :text "")
+      (label :class "sys-header" :halign "start" :text "SYSTEM MONITOR"))
+
+    (box :class "hw-specs-box" :orientation "vertical" :space-evenly false
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon" :halign "start" :text "")
+        (label :class "hw-val"  :halign "start" :limit-width 28 :text "${sys_data.os_name}"))
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon" :halign "start" :text "")
+        (label :class "hw-val"  :halign "start" :limit-width 28 :text "${sys_data.cpu_model}"))
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon" :halign "start" :text "")
+        (label :class "hw-val"  :halign "start" :limit-width 28 :text "${sys_data.gpu_model}"))
+      (box :class "info-row" :orientation "horizontal" :space-evenly false
+        (label :class "hw-icon" :halign "start" :text "")
+        (label :class "hw-val"  :halign "start" :limit-width 28 :text "${sys_data.ram_spec}")))
+
+    (box :class "hud-divider")
+
+    (box :class "sys-row" :orientation "horizontal" :space-evenly true
+      (box :orientation "horizontal" :halign "start" :space-evenly false
+        (label :class "hw-icon" :text "")
+        (label :class {sys_data.cpu_pct > 80 ? "sys-val-danger" : "sys-val"} :text "${sys_data.cpu_pct}%"))
+      (box :orientation "horizontal" :halign "end" :space-evenly false
+        (label :class "hw-icon-right" :text "")
+        (label :class "sys-val" :text "${sys_data.cpu_temp}°C")))
+
+    (box :class "sys-row" :orientation "horizontal" :space-evenly false
+      (label :class "hw-icon" :text "")
+      (label :class {sys_data.mem_pct > 80 ? "sys-val-danger" : "sys-val"} :text "${sys_data.mem_str}"))
+
+    (box :class "sys-row" :orientation "horizontal" :space-evenly true
+      (box :orientation "horizontal" :halign "start" :space-evenly false
+        (label :class "hw-icon" :text "")
+        (label :class {sys_data.gpu_pct > 80 ? "sys-val-danger" : "sys-val"} :text "${sys_data.gpu_pct}%"))
+      (box :orientation "horizontal" :halign "end" :space-evenly false
+        (label :class "hw-icon-right" :text "")
+        (label :class "sys-val" :text "${sys_data.gpu_temp}°C")))
+
+    (box :class "sys-row" :orientation "horizontal" :space-evenly true
+      (box :orientation "horizontal" :halign "start" :space-evenly false
+        (label :class "hw-icon" :text "")
+        (label :class "sys-val" :text "${sys_data.vram_str}"))
+      (box :orientation "horizontal" :halign "end" :space-evenly false
+        (label :class "hw-icon-right" :text "")
+        (label :class "sys-val" :text "${sys_data.gpu_watt}W")))
+
+    (box :class "sys-row" :orientation "horizontal" :space-evenly false
+      (label :class "hw-icon" :text "")
+      (label :class {sys_data.disk_pct > 80 ? "sys-val-danger" : "sys-val"} :text "${sys_data.disk_str}"))
+
+    (box :class "sys-row" :orientation "horizontal" :space-evenly true
+      (box :orientation "horizontal" :halign "start" :space-evenly false
+        (label :class "hw-icon" :text "")
+        (label :class "sys-val" :text "${sys_data.down_str}"))
+      (box :orientation "horizontal" :halign "end" :space-evenly false
+        (label :class "hw-icon-right" :text "")
+        (label :class "sys-val" :text "${sys_data.up_str}")))
+
+    (box :class "sys-warning-box"
+         :visible {sys_data.has_warning}
+         :orientation "horizontal"
+      (label :class "sys-warning-text" :halign "start" :wrap true :text "  ${sys_data.warning_text}"))))
+
+(defwidget main_gamepad_hud []
+  (box :class "hud-wrapper"
+       :orientation "vertical"
+       :space-evenly false
+       :visible {gamepad_data.connected}
+    (gamepad_card)
+    (sys_monitor_card)))
+
+(defwindow gamepad_widget
+  :monitor 0
+  :geometry (geometry :x "36px"
+                      :y "395px"
+                      :width "290px"
+                      :height "360px"
+                      :anchor "top right")
+  :stacking "bottom"
+  :namespace "eww-gamepad"
+  :exclusive false
+  (main_gamepad_hud))
+
+(defwindow watcher
+  :monitor 0
+  :stacking "bottom"
+  :exclusive false
+  :focusable "none"
+  :namespace "eww-watcher"
+  :geometry (geometry :x "0px" :y "0px" :width "1px" :height "1px")
+  (label :visible false :text "${gamepad_data.connected}-${is_playing}"))
+
+;; --- 杂志风桌面挂件 ---
+(defpoll ed_info :interval "3s" :initial "{}" "~/.config/eww/scripts/editorial_info.py")
+
+(defwidget editorial_calendar []
+  (overlay :class "ed-cal-wrap"
+    (box :class "ed-stripes"
+         :halign "start"
+         :valign "start"
+         :width 225
+         :height 225)
+    (box :class "ed-cal-card"
+         :orientation "vertical"
+         :space-evenly false
+         :halign "end"
+         :valign "end"
+         :width 232
+         :height 248
+      (label :class "ed-cal-day" :halign "start" :text "${ed_info.day_num}")
+      (label :class "ed-cal-month" :halign "start" :text "${ed_info.month}")
+      (box :vexpand true)
+      (label :class "ed-cal-year" :halign "start" :text "${ed_info.year}"))))
+
+(defwindow editorial_cal_win
+  :monitor 0
+  :stacking "bottom"
+  :exclusive false
+  :focusable "none"
+  :namespace "eww-editorial-cal"
+  :geometry (geometry :x "36px"
+                      :y "36px"
+                      :width "338px"
+                      :height "338px"
+                      :anchor "top right")
+  (editorial_calendar))
+
+(defwidget editorial_dashboard []
+  (box :class "ed-dash"
+       :orientation "vertical"
+       :space-evenly false
+       :halign "start"
+    (box :orientation "horizontal" :space-evenly false :spacing 8
+      (label :class "ed-sub-white" :text "It's")
+      (label :class "ed-sub-accent" :text "${ed_info.weekday}"))
+    (label :class "ed-hero-title" :halign "start" :text "${ed_info.greet}")
+    (label :class "ed-hero-user" :halign "start" :text "${ed_info.user}")
+    (label :class "ed-weather-desc" :halign "start" :text "${ed_info.weather}")
+    (box :class "ed-time-pill" :halign "start"
+      (label :text "${ed_info.time_12h}"))
+    (box :class "ed-gauges" :orientation "horizontal" :space-evenly false :spacing 36
+      (box :orientation "horizontal" :space-evenly false :spacing 14
+        (circular-progress :class "ed-ring" :value "${ed_info.cpu ?: 0}" :thickness 6 :start-at 75 :width 63 :height 63)
+        (box :orientation "vertical" :valign "center" :space-evenly false
+          (label :class "ed-g-title" :halign "start" :text "Cpu:")
+          (label :class "ed-g-val" :halign "start" :text "${ed_info.cpu ?: 0}%")))
+      (box :orientation "horizontal" :space-evenly false :spacing 14
+        (circular-progress :class "ed-ring" :value "${ed_info.mem ?: 0}" :thickness 6 :start-at 75 :width 63 :height 63)
+        (box :orientation "vertical" :valign "center" :space-evenly false
+          (label :class "ed-g-title" :halign "start" :text "Mem:")
+          (label :class "ed-g-val" :halign "start" :text "${ed_info.mem ?: 0}%")))
+      (box :orientation "horizontal" :space-evenly false :spacing 14
+        (overlay :width 63 :height 63
+          (circular-progress :class "ed-ring" :value "${ed_info.sys_disk ?: 0}" :thickness 5 :start-at 75 :width 63 :height 63)
+          (circular-progress :class "ed-ring-inner" :value "${ed_info.archdisk_disk ?: 0}" :thickness 5 :start-at 75 :width 42 :height 42 :halign "center" :valign "center"))
+        (box :orientation "vertical" :valign "center" :space-evenly false
+          (label :class "ed-g-title" :halign "start" :text "Sys:")
+          (label :class "ed-g-val" :halign "start" :text "${ed_info.sys_disk ?: 0}%"))
+        (box :orientation "vertical" :valign "center" :space-evenly false
+          (label :class "ed-g-title" :halign "start" :text "Archdisk:")
+          (label :class "ed-g-val" :halign "start" :text "${ed_info.archdisk_disk ?: 0}%"))))))
+
+(defwindow editorial_dash_win
+  :monitor 0
+  :stacking "bottom"
+  :exclusive false
+  :focusable "none"
+  :namespace "eww-editorial-dash"
+  :geometry (geometry :x "70px"
+                      :y "85px"
+                      :width "840px"
+                      :height "510px"
+                      :anchor "bottom left")
+  (editorial_dashboard))
+
+(deflisten cava_wave_img :initial "/tmp/eww_cava_0.svg"
+  "~/.config/eww/scripts/cava_wave.py")
+
+(deflisten current_song :initial "No Media Playing"
+  `playerctl --follow metadata --format '{{title}}' 2>/dev/null | sed -u 's/^ - $//; /^$/s/.*/No Media Playing/'`)
+
+(deflisten is_playing :initial "false"
+  `playerctl --follow status 2>/dev/null | awk '
+    {
+      state = ($0 == "Playing" ? "true" : "false")
+      if (state != prev) {
+        prev = state
+        print state
+        fflush()
+        if (state == "true") {
+          system("eww --no-daemonize open-many music_visualizer_win music_title_win >/dev/null 2>&1 &")
+        } else {
+          system("eww --no-daemonize close music_visualizer_win music_title_win >/dev/null 2>&1 &")
+        }
+      }
+    }'`)
+
+(defwidget music_wave_widget []
+  (box :class "vis-container"
+       :visible {is_playing == "true" && cava_wave_img != "" && cava_wave_img != "null"}
+    (image :path "${cava_wave_img ?: "/tmp/eww_cava_0.svg"}"
+           :image-width 3490
+           :image-height 140)))
+
+(defwindow music_visualizer_win
+  :monitor 0
+  :stacking "bottom"
+  :exclusive false
+  :focusable "none"
+  :namespace "eww-music-visualizer"
+  :geometry (geometry :x "0px"
+                      :y "8px"
+                      :width "3490px"
+                      :height "140px"
+                      :anchor "center")
+  (music_wave_widget))
+
+(defwidget music_title_widget []
+  (box :class "vis-song-pill"
+       :visible {is_playing == "true" && current_song != "No Media Playing" && current_song != ""}
+       :halign "center"
+       :valign "center"
+    (button :onclick "playerctl play-pause &"
+            :halign "center"
+      (label :class "vis-song-text"
+             :halign "center"
+             :text "    ${current_song}"
+             :limit-width 50))))
+
+(defwindow music_title_win
+  :monitor 0
+  :stacking "bottom"
+  :exclusive false
+  :focusable "none"
+  :namespace "eww-music-title"
+  :geometry (geometry :x "0px"
+                      :y "58px"
+                      :width "800px"
+                      :height "40px"
+                      :anchor "center")
+  (music_title_widget))
+
+(defvar current-page "left")
+(defvar expanded "")
+(defvar ai-input "")
+(defvar wp-rename-mode false)
+(defvar wp-rename-value "")
+(defvar bg-yuri false)
+
+(include "widgets/music-player.yuck")
+(include "widgets/system-monitor.yuck")
+(include "widgets/bangumi.yuck")
+(include "widgets/ai-chat.yuck")
+(include "widgets/wallpaper.yuck")
+
+(include "pages/left.yuck")
+(include "pages/right.yuck")
+(defwindow panel
+  :monitor 0
+  :geometry (geometry :x "3060px" :y "0px" :width "430px" :height "85%" :anchor "top left")
+  :stacking "fg"
+  :focusable "ondemand"
+  :namespace "eww-panel"
+  :visible false
+  (box :class "panel" :orientation "vertical" :space-evenly false :vexpand true
+    (box :class "page-switch" :orientation "horizontal" :space-evenly false :spacing 6
+      (button :class "switch-btn ${current-page == 'left' ? 'active' : ''}" :width 198
+              :onclick "eww update current-page=left" "󰂚 Notifications")
+      (button :class "switch-btn ${current-page == 'right' ? 'active' : ''}" :hexpand true
+              :onclick "eww update current-page=right" "󰒓 Control")
+      (button :class "notif-clear-all-btn nerd"
+              :visible {current-page == "left" && notif-data.has_any}
+              :tooltip "Clear all notifications"
+              :onclick "~/.config/eww/scripts/notif-clear.sh all" "󰆴 Clear"))
+    (box :orientation "vertical" :space-evenly false :vexpand true
+         :visible {current-page == "left"}
+      (left-page))
+    (box :orientation "vertical" :space-evenly false :vexpand true
+         :visible {current-page == "right"}
+      (right-page))))
+
+
+
+
+

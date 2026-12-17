@@ -1,0 +1,23 @@
+# Credentials / local state — never commit
+eww/secrets.conf
+eww/wallhaven.key
+*.key
+*.env
+*.secret
+
+# Generated/runtime files
+__pycache__/
+*.pyc
+*.pyo
+*.log
+*.tmp
+.cache/
+
+# Personal / large Niri data
+niri/waybar/HOME
+niri/waybar/todo.md
+niri/niri-animation-collection/demos/
+niri/niri-animation-collection/.git/
+
+# Assistant runtime data (never publish)
+.dsh/

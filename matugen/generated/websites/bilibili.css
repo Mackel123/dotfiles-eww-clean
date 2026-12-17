@@ -1,0 +1,194 @@
+/* ==========================================================================
+   MatugenFox - Bilibili (哔哩哔哩) 动态配色主题
+   ========================================================================== */
+@-moz-document domain("bilibili.com") {
+:root {
+  /* 映射 B站原生 CSS 变量到 Matugen 色板 */
+  --bg1: var(--surface, var(--mg-bg-1)) !important;
+  --bg2: var(--surface_container, var(--mg-bg-2)) !important;
+  --bg3: var(--surface_container_high, var(--mg-bg-3)) !important;
+  --bg1_float: var(--surface_container_highest, var(--mg-bg-4)) !important;
+  --bg2_float: var(--surface_container_high, var(--mg-bg-3)) !important;
+
+  --text1: var(--on_surface, var(--mg-text-0)) !important;
+  --text2: var(--on_surface_variant, var(--mg-text-2)) !important;
+  --text3: var(--outline, var(--mg-text-3)) !important;
+  --text4: var(--outline_variant, var(--mg-text-4)) !important;
+
+  --brand_pink: var(--primary, var(--mg-accent)) !important;
+  --brand_pink_thin: var(--primary_container, var(--mg-accent-container)) !important;
+  --brand_blue: var(--secondary, var(--mg-secondary)) !important;
+
+  --line_regular: var(--outline_variant, var(--mg-border)) !important;
+  --line_light: var(--outline_variant, var(--mg-border)) !important;
+  --graph_bg_regular: var(--surface_container, var(--mg-bg-2)) !important;
+  --graph_bg_thick: var(--surface_container_high, var(--mg-bg-3)) !important;
+  --graph_weak: var(--outline_variant, var(--mg-border)) !important;
+}
+
+/* 1. 全局背景与基础文字 */
+html, body,
+#app, .bili-feed4, .large-header,
+.bili-layout, .v-wrap {
+  background-color: var(--surface, var(--mg-bg-1)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+/* 2. 顶部导航栏 & 搜索框 */
+.bili-header,
+.bili-header__bar,
+.bili-header__bar.mini-header,
+.fixed-header .bili-header__bar {
+  background-color: var(--surface, var(--mg-bg-2)) !important;
+  border-bottom: 1px solid var(--outline_variant, var(--mg-border)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+  box-shadow: none !important;
+}
+
+.bili-header .left-entry .entry-title,
+.bili-header .right-entry .right-entry-text,
+.bili-header .right-entry svg {
+  color: var(--on_surface, var(--mg-text-0)) !important;
+  fill: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+/* 顶部搜索框 */
+.nav-search-content,
+#nav-searchform,
+.center-search__bar {
+  background-color: var(--surface_container, var(--mg-bg-3)) !important;
+  border: 1px solid var(--outline_variant, var(--mg-border)) !important;
+}
+
+.nav-search-input,
+.nav-search-input::placeholder {
+  background-color: transparent !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+.search-panel,
+.trending-item:hover,
+.history-item {
+  background-color: var(--surface_container_highest, var(--mg-bg-4)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+/* 3. 首页频道分区 & 视频卡片 */
+.bili-header__channel,
+.channel-entry-more__link,
+.channel-link {
+  background-color: var(--surface_container, var(--mg-bg-2)) !important;
+  color: var(--on_surface_variant, var(--mg-text-0)) !important;
+  border-color: var(--outline_variant, var(--mg-border)) !important;
+}
+
+.channel-link:hover {
+  background-color: var(--primary_container, var(--mg-accent-container)) !important;
+  color: var(--on_primary_container, var(--mg-on-accent-container)) !important;
+}
+
+/* 视频标题、UP主名、播放量 */
+.bili-video-card__info--tit a,
+.video-card__content .title,
+.video-info-title {
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+.bili-video-card__info--tit a:hover,
+.bili-video-card__info--owner:hover {
+  color: var(--primary, var(--mg-accent)) !important;
+}
+
+.bili-video-card__info--owner,
+.bili-video-card__info--date,
+.bili-video-card__stats {
+  color: var(--on_surface_variant, var(--mg-text-2)) !important;
+}
+
+/* 4. 视频播放页（播放器下方工具栏、简介、分P列表、右侧推荐） */
+.video-toolbar-container,
+.video-desc-container,
+.video-tag-container .tag-link,
+.base-video-sections-v1,
+.video-pod,
+.up-info-container {
+  background-color: var(--surface_container, var(--mg-bg-2)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+  border-color: var(--outline_variant, var(--mg-border)) !important;
+}
+
+/* 弹幕发送栏 */
+.bpx-player-sending-bar,
+.bpx-player-video-inputbar {
+  background-color: var(--surface_container, var(--mg-bg-2)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+.bpx-player-dm-input {
+  background-color: var(--surface_container_high, var(--mg-bg-3)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+/* 一键三连 / 关注按钮 */
+.follow-btn.not-follow,
+.bpx-player-dm-btn-send,
+.reply-box-send {
+  background-color: var(--primary, var(--mg-accent)) !important;
+  color: var(--on_primary, var(--mg-accent-fg)) !important;
+}
+
+.video-toolbar-left-item.on,
+.video-toolbar-left-item:hover {
+  color: var(--primary, var(--mg-accent)) !important;
+}
+
+/* 5. 评论区（兼容新版 Shadow DOM / 常规评论框） */
+.bili-comment,
+.comment-container,
+.reply-box-textarea,
+.textarea-container textarea {
+  background-color: var(--surface, var(--mg-bg-1)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+.reply-box-textarea,
+.textarea-container textarea {
+  background-color: var(--surface_container, var(--mg-bg-2)) !important;
+  border: 1px solid var(--outline_variant, var(--mg-border)) !important;
+}
+
+.user-name,
+.reply-content,
+.root-reply .reply-content {
+  color: var(--on_surface, var(--mg-text-0)) !important;
+}
+
+.reply-time,
+.sub-reply-info {
+  color: var(--on_surface_variant, var(--mg-text-2)) !important;
+}
+
+/* 6. 弹窗、悬浮菜单与滚动条 */
+.v-popover-content,
+.bili-dyn-item,
+.bili-dyn-list__item {
+  background-color: var(--surface_container, var(--mg-bg-2)) !important;
+  color: var(--on_surface, var(--mg-text-0)) !important;
+  border-color: var(--outline_variant, var(--mg-border)) !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface, var(--mg-bg-1));
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface_container_highest, var(--mg-bg-4));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary, var(--mg-accent));
+}
+

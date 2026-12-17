@@ -1,0 +1,240 @@
+@import "../panel-colors";
+
+.ai-chat {
+  padding: 8px 0 0;
+  border-top: none;
+  margin-top: 0;
+}
+
+.ai-log { padding: 4px 0; }
+
+.ai-msg {
+  padding: 5px 7px;
+  margin-bottom: 3px;
+  font-size: 11px;
+  border-radius: 0;
+}
+
+.ai-msg.user {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  margin-left: 18px;
+}
+
+.ai-msg.ai {
+  background-color: $panel_surface;
+  color: $panel_text;
+  margin-right: 18px;
+}
+
+.ai-text { font-size: 11px; }
+.ai-title-row { margin-top: 6px; }
+.ai-title {
+  margin: 0;
+  padding: 0;
+  color: $panel_text;
+}
+
+.ds-balance {
+  font-size: 9.5px;
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  padding: 2px 6px;
+  color: $panel_text_muted;
+  margin-right: 4px;
+}
+
+.ds-balance.err { color: $panel_error; border-color: $panel_error; }
+
+.ai-model-btn {
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_accent;
+  font-size: 9px;
+  padding: 1px 4px;
+  font-weight: 600;
+}
+
+.ai-model-btn:hover { background-color: $panel_surface_high; }
+
+.ai-input-row { margin-top: 2px; }
+
+.ai-input-wrap {
+  background-color: $panel_surface;
+  border-radius: 0;
+}
+
+.ai-input {
+  background-color: transparent;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text;
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.ai-input:focus { border-color: $panel_accent; }
+
+.ai-placeholder {
+  color: $panel_text_muted;
+  font-size: 11px;
+  padding-left: 9px;
+}
+
+.ai-send {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  border: none;
+  border-radius: 0;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.ai-msg.thinking {
+  background-color: transparent;
+  color: $panel_text_muted;
+  border-left: 2px solid $panel_outline_variant;
+  margin-right: 18px;
+  font-size: 9.5px;
+}
+
+.ai-msg.thinking .ai-text { font-size: 9.5px; }
+
+.ai-approval {
+  background-color: $panel_surface;
+  border: 1px solid $panel_accent;
+  border-radius: 0;
+  margin: 6px 0 4px;
+  padding: 6px 8px;
+}
+
+.ai-approval-head { margin-bottom: 4px; }
+.ai-approval-icon { color: $panel_accent; font-size: 12px; }
+.ai-approval-title { color: $panel_accent; font-size: 10px; font-weight: 700; }
+.ai-approval-tool { color: $panel_text_muted; font-size: 9px; }
+.ai-approval-reason { color: $panel_text; font-size: 9.5px; margin-bottom: 5px; }
+.ai-approval-actions { margin-top: 1px; }
+.ai-approval-btn {
+  background-color: $panel_surface_high;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text;
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+}
+.ai-approval-btn:hover { background-color: $panel_accent; color: $panel_on_accent; }
+.ai-approval-btn.allow { border-color: $panel_accent; color: $panel_accent; }
+
+/* Transparent AI dialog and title/input controls. */
+.ai-chat { background-color: transparent; }
+.ai-input-wrap { background-color: $panel_surface; }
+.ai-input {
+  background-color: transparent;
+  border-color: $panel_outline_variant;
+}
+.ai-input:focus { border-color: $panel_accent; }
+.ai-model-btn {
+  background-color: $panel_surface;
+  border-color: $panel_outline_variant;
+}
+.ai-model-btn:hover { background-color: $panel_surface_high; }
+.ai-send {
+  background-color: $panel_accent;
+  border: none;
+  color: $panel_on_accent;
+}
+.ai-send:hover { background-color: $panel_accent_strong; }
+
+.ai-log-spacer { min-height: 86px; }
+.ai-floating { background-color: transparent; }
+
+
+.ai-title-block {
+  background-color: $panel_surface;
+}
+
+/* The input row is the painted dialog: the transparent input sits on it. */
+.ai-input-row {
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+}
+
+
+.ai-input-wrap { min-height: 0; }
+.ai-input {
+  min-height: 0;
+  padding: 2px 8px;
+}
+.ai-input-row { min-height: 30px; }
+
+
+/* Keep AI Chat, balance and the control buttons on one compact row. */
+.ai-title-block .ai-title {
+  padding: 0;
+  font-size: 9px;
+}
+.ai-title-block .ds-balance {
+  font-size: 9px;
+  padding: 1px 4px;
+  margin-right: 0;
+}
+
+
+/* Chat-bubble presentation for the DSH conversation. */
+.ai-log {
+  padding: 8px 6px;
+  background-color: transparent;
+}
+.ai-row { margin-bottom: 8px; }
+.ai-avatar {
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 13px;
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline_variant;
+  color: $panel_text_muted;
+}
+.ai-avatar .nerd { font-size: 14px; }
+.ai-avatar.user {
+  background-color: $panel_accent;
+  border-color: $panel_accent;
+  color: $panel_on_accent;
+}
+.ai-bubble {
+  padding: 6px 8px 5px;
+  border-radius: 12px;
+}
+.ai-bubble.user {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  border-bottom-right-radius: 3px;
+}
+.ai-bubble.ai {
+  background-color: $panel_surface;
+  color: $panel_text;
+  border: 1px solid $panel_outline_variant;
+  border-bottom-left-radius: 3px;
+}
+.ai-bubble.thinking {
+  background-color: transparent;
+  border-left: 2px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text_muted;
+  padding: 2px 6px;
+}
+.ai-meta { margin-bottom: 2px; }
+.ai-sender { font-size: 9px; font-weight: 700; color: $panel_accent; }
+.ai-time { font-size: 8px; color: $panel_text_muted; }
+.ai-bubble.user .ai-sender,
+.ai-bubble.user .ai-time { color: rgba($panel_on_accent, 0.78); }
+.ai-bubble.thinking .ai-sender { color: $panel_text_muted; }
+.ai-bubble .ai-text { font-size: 11px; }
+.ai-bubble.thinking .ai-text { font-size: 9.5px; }
+.ai-log-spacer { min-height: 0; }
+

@@ -1,0 +1,223 @@
+@import "colors.css";
+* {
+	font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif,"Maple Mono SemiBold";
+	font-size: 11px;
+	font-weight: bold;
+}
+window#waybar {
+	all: unset;
+	background-color: alpha(@background, 0.0);
+	color: @on_background;
+	margin: 2px;
+}
+#window {
+	all: unset;
+	color: @on_background;
+	background-color: @surface;
+	border-radius: 0px;
+	margin: 3px;
+	padding-left:5px;
+	padding-right:5px;
+}
+
+tooltip.background {
+  background-color: @surface;
+  background-image: none;
+  border-radius: 0px;
+  border: 3px solid @outline;
+  padding: 8px 14px;
+  box-shadow: none;
+}
+
+tooltip.background label {
+  color: @on_surface;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+
+#workspaces button {
+	all: unset;
+	padding-left: 10px; 
+	padding-right:12px;
+	background-color: @surface_dim;
+	color: @secondary;
+	margin: 3px;
+	border: 5px;
+	border-radius: 0px;
+}
+#workspaces button.focused {
+  all: unset;
+	padding-left: 10px; 
+  padding-right:12px;
+	margin: 3px;
+	border: 5px;
+	border-radius: 0px;
+  background-color: @tertiary;
+	color: @surface_container;
+}
+#workspaces button.visible {
+  all: unset;
+	padding-left: 10px; 
+  padding-right:12px;
+	margin: 3px;
+	border: 5px;
+	border-radius: 0px;
+	background-color: @tertiary_container;
+	color: @surface_container_high;
+}
+#network {
+	all: unset;
+	padding: 0 10px;
+	color: @on_surface;
+	border: 5px;
+}
+#mpd {
+	all: unset;
+	color: @tertiary;
+	background-image:url("cover.jpg"), url("cover.png");
+	background-color: @tertiary_tint;
+	border: 2px;
+	margin: 2px;
+}
+#cpu{
+	all: unset;
+	color: @inverse_primary;
+}
+#cpu_graph{
+	color: @inverse_primary;
+	background: @primary;
+}
+#memory {
+	all: unset;
+	color: @tertiary;
+}
+#custom-clock {
+	all: unset;
+	padding: 0 10px;
+	background-color: @on_tertiary_fixed;
+	color: @tertiary_fixed;
+	border: 5px;
+	margin:2px;
+}
+#custom-launcher {
+	all: unset;
+	padding-left: 5px;
+	padding-right: 6px;
+	color: @on_surface;
+	background-color: @surface;
+}
+#custom-finder {
+	all: unset;
+	color: @tertiary_fixed_dim;
+}
+#pulseaudio {
+	all: unset;
+	padding: 0px 10px;
+	color: @tertiary_fixed;
+	background-color: @primary;
+	margin: 2px;
+	border-radius: 15px;
+}
+#disk {
+	all: unset;
+	padding:0px 10px;
+	margin: 3px;
+	background-color: @scrim;
+	color: @tertiary;
+	font-family: JetBrains Mono;
+	border-radius: 15px;
+}
+#privacy {
+	all: unset;
+	padding: 0 10px;
+	color: @secondary;
+}
+
+#custom-wayves {
+	all: unset;
+	color: @surface_color;
+}
+
+#custom-pacman {
+	all: unset;
+	margin: 2px;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	animation-direction: alternate;
+}
+@keyframes blink-update {
+	to {
+		background-color: @on_secondary;
+	}
+}
+#custom-pacman.pending-updates {
+	animation-name: blink-update;
+	animation-duration: 3s;
+}
+#custom-lyrics {
+	font-family: "Maple Mono SemiBold";
+  color: @on_tertiaryy_variant;
+  margin: 0 5px;
+  padding: 0 10px;
+}
+
+#custom-lyrics.paused {
+  color: @on_background; /* Set custom color when paused */
+}
+
+#custom-music {
+	font-family: "Maple Mono SemiBold";
+  padding:0px 10px;
+  margin: 0 5px;
+	border-radius: 15px;
+}
+
+#custom-music.playing {
+  color: @primary;
+  background: @tertiary_container;
+}
+
+#custom-music.paused {
+  color: @primary_container;
+  background: @surface;
+}
+
+#custom-music.stopped {
+  color: @tertiary_container;
+  background: @tertiary_fixed;
+}
+
+#custom-ncaptura-shot {
+	all: unset;
+	color: @on_surface;
+	background-color: @outline;
+	padding-left: 7px;
+	margin: 4px 0px;
+}
+
+#custom-ncaptura-ocr {
+	all: unset;
+	color: @on_surface;
+	background-color: @outline;
+	padding-right: 1px;
+	padding-left: 1px;
+	margin: 4px 0px;
+}
+
+#custom-ncaptura-translate {
+	all: unset;
+	color: @on_surface;
+	background-color: @outline;
+	padding-right: 3px;
+	margin: 4px 0px;
+}
+
+#custom-eww-panel {
+  padding: 0 8px;
+  color: @on_background;
+}
+
+#custom-eww-panel.open {
+  color: @primary;
+}

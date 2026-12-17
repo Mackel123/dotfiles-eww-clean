@@ -1,0 +1,78 @@
+(defpoll notif-data
+  :interval "2s"
+  :initial '{"has_any":false,"filtered":false,"today":[],"yesterday":[],"older":[]}'
+  "~/.config/eww/scripts/mako-notifications.sh")
+
+(defpoll notif-query
+  :interval "1s"
+  :initial '{"search":"","filter":"all"}'
+  "~/.config/eww/scripts/notif-filter.sh read")
+
+(defwidget notif-item [item]
+  (box :class "notif-item ${item.urgency == 'critical' ? 'urgent' : ''}"
+       :style "border-left: 3px solid ${item.app_color ?: '#feb877'};"
+       :orientation "vertical" :space-evenly false
+    (button :class "notif-main-btn" :hexpand true
+            :onclick "~/.config/eww/scripts/notif-open.sh ${item.id}"
+      (box :orientation "vertical" :space-evenly false
+        (box :orientation "horizontal" :space-evenly false
+          (image :class "notif-icon-img" :path {item.icon_path} :image-width 20 :image-height 20
+                 :valign "center" :visible {item.icon_path != ""})
+          (label :class "notif-icon nerd" :text {item.icon ?: "󰂚"} :valign "center"
+                 :visible {item.icon_path == ""})
+          (label :class "notif-summary" :text {item.summary} :hexpand true :xalign 0 :limit-width 26)
+          (label :class "notif-app" :text {item.app} :xalign 1 :limit-width 12))
+        (label :class "notif-body" :text {item.body} :wrap true :xalign 0 :limit-width 38)
+        (image :class "notif-thumb" :path {item.open_path} :image-width 350 :image-height 190
+               :preserve-aspect-ratio true
+               :visible {item.screenshot && item.open_path != ""})))
+    (box :class "notif-group-control" :orientation "horizontal" :space-evenly false
+         :visible {item.group_control}
+      (button :class "notif-group-toggle"
+              :tooltip "Expand or collapse notifications from this app"
+              :onclick "~/.config/eww/scripts/notif-toggle-group.sh '${item.group_key}'"
+        (label :text {item.group_label})))
+    (box :class "notif-actions" :orientation "horizontal" :space-evenly false :spacing 6
+      (button :class "na"
+              :hexpand true
+              :onclick "~/.config/eww/scripts/notif-dismiss.sh ${item.id}" "󰅖 Dismiss")
+      (button :class "na primary"
+              :hexpand true
+              :visible {item.primary_action != "" || item.desktop_entry != "" || item.open_path != ""}
+              :onclick "~/.config/eww/scripts/notif-open.sh ${item.id}" "󰏌 Open"))))
+
+(defwidget notif-group [title items group]
+  (box :orientation "vertical" :space-evenly false
+    (box :class "notif-group-head" :orientation "horizontal" :space-evenly false
+      (label :class "section-title" :text title :hexpand true :xalign 0)
+      (button :class "group-clear-btn"
+              :tooltip "Clear this group"
+              :onclick "~/.config/eww/scripts/notif-clear.sh ${group}" "󰆴 Clear"))
+    (for item in {items}
+      (notif-item :item item))))
+
+(defwidget left-page []
+  (box :class "left-page" :orientation "vertical" :space-evenly false :vexpand true
+    (box :class "notif-filter-row" :orientation "horizontal" :space-evenly false :spacing 4
+      (button :class "notif-filter-btn ${notif-query.filter == 'all' ? 'active' : ''}"
+              :onclick "~/.config/eww/scripts/notif-filter.sh filter all"
+        (label :text "All"))
+      (button :class "notif-filter-btn ${notif-query.filter == 'urgent' ? 'active' : ''}"
+              :onclick "~/.config/eww/scripts/notif-filter.sh filter urgent"
+        (label :text "Urgent"))
+      (button :class "notif-filter-btn ${notif-query.filter == 'shots' ? 'active' : ''}"
+              :onclick "~/.config/eww/scripts/notif-filter.sh filter shots"
+        (label :text "Shots")))
+    (scroll :class "notif-scroll" :vscroll true :hscroll false :vexpand true
+      (box :orientation "vertical" :space-evenly false
+        (box :visible {arraylength(notif-data.today) > 0}
+          (notif-group :title "󰃭 Today" :items {notif-data.today} :group "today"))
+        (box :visible {arraylength(notif-data.yesterday) > 0}
+          (notif-group :title "󰃭 Yesterday" :items {notif-data.yesterday} :group "yesterday"))
+        (box :visible {arraylength(notif-data.older) > 0}
+          (notif-group :title "󰃭 Earlier" :items {notif-data.older} :group "older"))
+        (box :class "notif-empty" :halign "center"
+             :visible {notif-data.has_any == false}
+          (label :text {notif-data.filtered ? "󰂛 No matching notifications" : "󰂛 No notifications"}))))
+    (music-player)
+    (system-monitor)))

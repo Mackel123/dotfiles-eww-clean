@@ -1,0 +1,48 @@
+(defpoll top_procs :interval "5s" :initial "[]" "~/.config/eww/scripts/sysmon.sh | jq -c '.top3'")
+
+(defwidget system-monitor []
+  (box :class "sysmon"
+       :orientation "vertical"
+       :space-evenly false
+       :hexpand true
+    (label :class "section-title"
+           :halign "start"
+           :text "System Monitor")
+
+    (box :class "sysmon-metrics"
+         :orientation "horizontal"
+         :space-evenly true
+         :spacing 10
+      (box :class "metric-item" :orientation "horizontal" :space-evenly false :spacing 5
+        (label :class "metric-name" :text "CPU")
+        (label :class "metric-val" :text "${sys_data.cpu_pct ?: 0}%"))
+      (box :class "metric-item" :orientation "horizontal" :space-evenly false :spacing 5
+        (label :class "metric-name" :text "GPU")
+        (label :class "metric-val" :text "${sys_data.gpu_pct ?: 0}%"))
+      (box :class "metric-item" :orientation "horizontal" :space-evenly false :spacing 5
+        (label :class "metric-name" :text "MEM")
+        (label :class "metric-val" :text "${sys_data.mem_pct ?: 0}%")))
+
+    (box :class "sysmon-bars"
+         :orientation "horizontal"
+         :space-evenly false
+         :spacing 10
+      (overlay :class "metric-bar" :width 112 :height 7
+        (box :class "metric-track")
+        (box :class "metric-fill cpu" :halign "start" :width {sys_data.cpu_bar}))
+      (overlay :class "metric-bar" :width 112 :height 7
+        (box :class "metric-track")
+        (box :class "metric-fill gpu" :halign "start" :width {sys_data.gpu_bar}))
+      (overlay :class "metric-bar" :width 112 :height 7
+        (box :class "metric-track")
+        (box :class "metric-fill mem" :halign "start" :width {sys_data.mem_bar})))
+
+    (box :class "top-procs"
+         :orientation "vertical"
+         :space-evenly false
+         :spacing 2
+      (for proc in top_procs
+        (box :orientation "horizontal"
+             :space-evenly false
+          (label :class "proc-name" :halign "start" :hexpand true :limit-width 24 :text "${proc.name}")
+          (label :class "proc-val" :halign "end" :text "${proc.cpu}%"))))))

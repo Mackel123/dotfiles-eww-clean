@@ -1,0 +1,258 @@
+(defpoll ls-history
+  :interval "3s"
+  :run-while {expanded == "localsend"}
+  :initial '{"items":[]}'
+  "~/.config/eww/scripts/localsend-history.sh")
+
+(defpoll ctrl-status
+  :interval "3s"
+  :initial '{"wifi":"disabled","dnd":"off","dnd_night":"off","dnd_timer":"","mihomo":"inactive","net_enabled":"disabled","net_active":"no","net_type":"","net_conn":"","mic_muted":"off","sink_muted":"off","power_profile":"balanced","keep_awake":"off","matugen_mode":"default","localsend":"inactive"}'
+  "~/.config/eww/scripts/ctrl-status.sh")
+
+(defpoll audio-status
+  :interval "2s"
+  :initial '{"sinks":[],"streams":[],"default":0,"volume":0,"muted":false}'
+  "~/.config/eww/scripts/audio-status.py")
+
+(defwidget ctrl-head [id icon label active action]
+  (box :class "ctrl-head ${active ? 'active' : ''}"
+       :orientation "horizontal" :space-evenly false
+    (button :class "ctrl-main" :hexpand true :onclick action
+      (box :orientation "horizontal" :space-evenly false :halign "center" :valign "center"
+        (label :class "ctrl-icon nerd" :text icon :valign "center")
+        (label :class "ctrl-label" :text label :xalign 0 :valign "center")))
+    (button :class "ctrl-arrow-btn"
+            :onclick "eww update expanded=${expanded == id ? '' : id}"
+      (label :class "ctrl-arrow nerd" :text {expanded == id ? "󰅁" : "󰅀"}))))
+
+(defwidget right-page []
+  (scroll :class "right-scroll" :vexpand true :hexpand true
+  (box :class "right-page" :orientation "vertical" :space-evenly false :vexpand true
+
+    (box :class "quick-controls" :orientation "horizontal" :space-evenly false :spacing 6 :width 402 :halign "start"
+      (box :class "ctrl-item ctrl-col" :orientation "vertical" :space-evenly false :width 198 :halign "start"
+        (ctrl-head :id "audio" :icon "󰕾" :label "Audio" :active false
+                   :action "eww update expanded=${expanded == 'audio' ? '' : 'audio'}"))
+      (box :class "ctrl-item ctrl-col" :orientation "vertical" :space-evenly false :width 198 :halign "end"
+        (ctrl-head :id "perf" :icon "󰓅" :label "Performance" :active false
+                   :action "eww update expanded=${expanded == 'perf' ? '' : 'perf'}")))
+
+    (box :class "ctrl-item audio-card" :orientation "vertical" :space-evenly false
+           :visible {expanded == "audio"}
+      (box :class "audio-options" :orientation "vertical" :space-evenly false
+        (box :class "audio-device-list" :orientation "vertical" :space-evenly false
+          (label :class "audio-section" :text "OUTPUT DEVICE" :xalign 0)
+          (for sink in {audio-status.sinks}
+            (button :class "audio-sink ${sink.default ? 'active' : ''}" :hexpand true
+                    :onclick "~/.config/eww/scripts/audio-action.sh default ${sink.id}"
+              (box :orientation "horizontal" :space-evenly false :spacing 7
+                (label :class "audio-radio nerd" :text {sink.default ? "●" : "○"} :valign "center")
+                (box :orientation "vertical" :space-evenly false :hexpand true
+                  (label :class "audio-sink-name" :text {sink.name} :xalign 0 :limit-width 35)
+                  (label :class "audio-sink-detail" :text {sink.detail} :xalign 0 :limit-width 39
+                         :visible {sink.detail != ""})))))
+          (label :class "audio-empty" :text "No output devices" :visible {arraylength(audio-status.sinks) == 0}))
+        (box :class "audio-volume" :orientation "horizontal" :space-evenly false :spacing 6
+          (scale :class "audio-scale" :hexpand true :value {audio-status.volume}
+                 :draw-value false
+                 :onchange "~/.config/eww/scripts/audio-action.sh volume {}")
+          (label :class "audio-percent" :text "${audio-status.volume}%" :valign "center")
+          (button :class "audio-mute-inline"
+                  :tooltip "Mute or unmute the current output"
+                  :onclick "~/.config/eww/scripts/audio-action.sh mute"
+            (label :class "nerd" :text {audio-status.muted ? "󰝟" : "󰕾"})))
+        (box :class "audio-app-list" :orientation "vertical" :space-evenly false
+          (label :class "audio-section" :text "APPLICATIONS" :xalign 0)
+          (for app in {audio-status.streams}
+            (box :class "audio-app" :orientation "vertical" :space-evenly false
+              (box :class "audio-app-head" :orientation "horizontal" :space-evenly false :spacing 6
+                (box :orientation "vertical" :space-evenly false :hexpand true
+                  (label :class "audio-app-name" :text {app.name} :xalign 0 :limit-width 34)
+                  (label :class "audio-app-media" :text {app.media} :xalign 0 :limit-width 36
+                         :visible {app.media != ""}))
+                (label :class "audio-app-percent" :text "${app.volume}%" :valign "center")
+                (button :class "audio-app-mute"
+                        :tooltip "Mute or unmute this application"
+                        :onclick "~/.config/eww/scripts/audio-action.sh stream-mute ${app.id}"
+                  (label :class "nerd" :text {app.muted ? "󰝟" : "󰕾"})))
+              (scale :class "audio-scale audio-app-scale" :hexpand true :value {app.volume}
+                     :draw-value false
+                     :onchange "~/.config/eww/scripts/audio-action.sh stream-volume ${app.id} {}")))
+          (label :class "audio-empty" :text "No applications are playing"
+                 :visible {arraylength(audio-status.streams) == 0}))))
+
+    (box :class "ctrl-item performance-card" :orientation "vertical" :space-evenly false
+           :visible {expanded == "perf"}
+      (box :class "performance-segments" :orientation "horizontal" :space-evenly false :spacing 2
+        (button :class "performance-seg ${ctrl-status.power_profile == 'performance' ? 'active' : ''}" :hexpand true
+                :onclick "~/.config/eww/scripts/performance-action.sh performance"
+          (label :text "Performance"))
+        (button :class "performance-seg ${ctrl-status.power_profile == 'balanced' ? 'active' : ''}" :hexpand true
+                :onclick "~/.config/eww/scripts/performance-action.sh balanced"
+          (label :text "Balanced"))
+        (button :class "performance-seg ${ctrl-status.power_profile == 'power-saver' ? 'active' : ''}" :hexpand true
+                :onclick "~/.config/eww/scripts/performance-action.sh power-saver"
+          (label :text "Power saver")))
+      (label :class "performance-note" :text "AMD Ryzen 5 5600 · amd-pstate-epp" :xalign 0))
+
+    (box :orientation "horizontal" :space-evenly true :spacing 6 :width 402 :halign "start"
+
+      (box :class "ctrl-col" :orientation "vertical" :space-evenly false :width 198 :halign "start"
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "net" :icon "󰈀" :label "Network"
+                     :active {ctrl-status.net_active == "yes"}
+                     :action "eww update expanded=${expanded == 'net' ? '' : 'net'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "net"}
+            (label :class "ctrl-net-head" :xalign 0 :text {ctrl-status.net_type == "ethernet" ? "󰈀 Ethernet" : "󰖟 Network"})
+            (label :class "ctrl-net-conn" :xalign 0 :text {ctrl-status.net_conn != "" ? ctrl-status.net_conn : "Disconnected"})
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/network-action.sh disconnect" (label :text "󰅛 Disconnect" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/network-action.sh vpn" (label :text "󰖟 VPN connections…" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/network-action.sh toggle-net"
+              (label :hexpand true :xalign 0 :text {ctrl-status.net_enabled == "enabled" ? "󰈀 ✓ Enable networking" : "󰈀 Enable networking"}))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/network-action.sh info" (label :text "󰋼 Connection information" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "nm-connection-editor" (label :text "󰏫 Edit connections…" :xalign 0 :hexpand true))))
+
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "dnd" :icon {ctrl-status.dnd == "on" ? "󰂛" : "󰂚"} :label "DND"
+                     :active {ctrl-status.dnd == "on"}
+                     :action "~/.config/eww/scripts/ctrl-action.sh dnd-toggle")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "dnd"}
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/dnd.sh on" (label :text "󰂛 Do not disturb" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/dnd.sh off" (label :text "󰂚 Restore notifications" :xalign 0 :hexpand true))
+            (box :orientation "horizontal" :space-evenly false :spacing 3
+              (button :class "ctrl-opt" :hexpand true :onclick "~/.config/eww/scripts/dnd.sh timer 30" (label :text "30 min" :hexpand true))
+              (button :class "ctrl-opt" :hexpand true :onclick "~/.config/eww/scripts/dnd.sh timer 60" (label :text "1 hour" :hexpand true))
+              (button :class "ctrl-opt" :hexpand true :onclick "~/.config/eww/scripts/dnd.sh timer 120" (label :text "2 hours" :hexpand true)))
+            (label :class "ctrl-opt-note" :visible {ctrl-status.dnd_timer != ""}
+                   :text "Timed DND: ${ctrl-status.dnd_timer} min left")
+            (button :class "ctrl-opt" :visible {ctrl-status.dnd_timer != ""} :onclick "~/.config/eww/scripts/dnd.sh cancel"
+              (label :text "󰅖 Cancel timed DND" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/dnd.sh night toggle"
+              (label :text {ctrl-status.dnd_night == "on" ? "󰔎 Night DND 23:00–07:00: on" : "󰔎 Night DND 23:00–07:00: off"} :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/notif-clear.sh all" (label :text "󰆴 Clear all" :xalign 0 :hexpand true))))
+
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "matugen" :icon {ctrl-status.matugen_mode == "light" ? "󰖨" : (ctrl-status.matugen_mode == "smart" ? "󰔡" : "󰔎")} :label "Matugen"
+                     :active {ctrl-status.matugen_mode != "light"}
+                     :action "eww update expanded=${expanded == 'matugen' ? '' : 'matugen'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "matugen"}
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/matugen-mode.sh smart >/dev/null 2>&1" (label :text "󰔡 Smart" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/matugen-mode.sh light >/dev/null 2>&1" (label :text "󰖨 Light" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/matugen-mode.sh dark >/dev/null 2>&1" (label :text "󰔎 Dark" :xalign 0 :hexpand true))))
+
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "wp" :icon "󰸉" :label "Wallpaper" :active false
+                     :action "eww update expanded=${expanded == 'wp' ? '' : 'wp'}"))
+
+        )
+
+      (box :class "ctrl-col" :orientation "vertical" :space-evenly false :width 198 :halign "end"
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "trans" :icon "󰊿" :label "Translate" :active false
+                     :action "nohup ncaptura translate input >/dev/null 2>&1 &")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "trans"}
+            (button :class "ctrl-opt" :onclick "nohup ncaptura translate region >/dev/null 2>&1 &" (label :text "󰄀 Translate screenshot" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "nohup ncaptura translate selection >/dev/null 2>&1 &" (label :text "󰊿 Translate selection" :xalign 0 :hexpand true))))
+
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "tog" :icon "󰒓" :label "Common"
+                     :active {ctrl-status.mic_muted == "on" || ctrl-status.keep_awake == "on"}
+                     :action "eww update expanded=${expanded == 'tog' ? '' : 'tog'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "tog"}
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/switch-action.sh mic"
+              (label :hexpand true :xalign 0 :text {ctrl-status.mic_muted == "on" ? "󰍬 Microphone: muted" : "󰍬 Microphone: unmuted"}))
+            (button :class "ctrl-opt" :onclick "~/.config/eww/scripts/switch-action.sh awake"
+              (label :hexpand true :xalign 0 :text {ctrl-status.keep_awake == "on" ? "󰅶 Stay awake: on" : "󰅶 Stay awake: off"}))))
+
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "mihomo" :icon "󰛳" :label "Mihomo"
+                     :active {ctrl-status.mihomo == "active"}
+                     :action "eww update expanded=${expanded == 'mihomo' ? '' : 'mihomo'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "mihomo"}
+            (button :class "ctrl-opt" :onclick "setsid -f /usr/bin/systemctl start mihomo >/dev/null 2>&1" (label :text "󰐑 Start" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "setsid -f /usr/bin/systemctl stop mihomo >/dev/null 2>&1" (label :text "󰓛 Stop" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "setsid -f /usr/bin/systemctl reload mihomo >/dev/null 2>&1" (label :text "󰑓 Reload config" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/mihomo-action.sh update >/dev/null 2>&1" (label :text "󰇚 Update subscription" :xalign 0 :hexpand true))
+            (box :orientation "horizontal" :space-evenly false :spacing 4
+              (button :class "ctrl-opt" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/mihomo-action.sh tun enable >/dev/null 2>&1" (label :text "󰖟 TUN on" :xalign 0 :hexpand true))
+              (button :class "ctrl-opt" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/mihomo-action.sh tun disable >/dev/null 2>&1" (label :text "󰖟 TUN off" :xalign 0 :hexpand true)))
+            (box :orientation "horizontal" :space-evenly false :spacing 4
+              (button :class "ctrl-opt" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/mihomo-action.sh mode global >/dev/null 2>&1" (label :text "󰒄 Global" :xalign 0 :hexpand true))
+              (button :class "ctrl-opt" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/mihomo-action.sh mode rule >/dev/null 2>&1" (label :text "󰈀 Rule" :xalign 0 :hexpand true))
+              (button :class "ctrl-opt" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/mihomo-action.sh mode direct >/dev/null 2>&1" (label :text "󰈆 Direct" :xalign 0 :hexpand true)))))
+
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "localsend" :icon "󰜽" :label "LocalSend"
+                     :active {ctrl-status.localsend == "active"}
+                     :action "eww update expanded=${expanded == 'localsend' ? '' : 'localsend'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "localsend"}
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/localsend-action.sh open >/dev/null 2>&1" (label :text "󰏌 Open LocalSend" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/localsend-action.sh send >/dev/null 2>&1" (label :text "󰇚 Send files" :xalign 0 :hexpand true))
+            (for entry in {ls-history.items}
+              (button :class "ctrl-opt" :tooltip "${entry.sender} · ${entry.path}"
+                      :onclick "setsid -f ~/.config/eww/scripts/localsend-action.sh open-id '${entry.id}' >/dev/null 2>&1"
+                (box :hexpand true :orientation "horizontal" :space-evenly false :spacing 4
+                  (label :class "nerd" :text {entry.icon})
+                  (label :text {entry.name} :limit-width 30 :xalign 0))))
+            (label :class "ls-empty" :xalign 0 :visible {arraylength(ls-history.items) == 0} "No LocalSend transfers")
+            (button :class "ctrl-opt" :onclick "setsid -f ~/.config/eww/scripts/localsend-action.sh open-dir >/dev/null 2>&1" (label :text "󰉏 Open downloads folder" :xalign 0 :hexpand true))))
+
+        
+      )
+    )
+
+    (box :class "ctrl-item wp-full" :orientation "vertical" :space-evenly false :visible {expanded == "wp"}
+      (box :class "ctrl-options" :visible {expanded == "wp"}
+        (wallpaper-panel)))
+
+    (box :orientation "horizontal" :space-evenly true :spacing 6 :width 402 :halign "start"
+      (box :class "ctrl-col" :orientation "vertical" :space-evenly false :width 198 :halign "start"
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "sys" :icon "󰐥" :label "System" :active false
+                     :action "eww update expanded=${expanded == 'sys' ? '' : 'sys'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "sys"}
+            (button :class "ctrl-opt" :onclick "setsid -f swaylock-fancy >/dev/null 2>&1" (label :text "󰌾 Lock" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "systemctl suspend" (label :text "󰒲 Sleep" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "systemctl reboot" (label :text "󱧥 Restart" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "systemctl poweroff" (label :text "󰐥 Shut down" :xalign 0 :hexpand true)))))
+      (box :class "ctrl-col" :orientation "vertical" :space-evenly false :width 198 :halign "end"
+        (box :class "ctrl-item" :orientation "vertical" :space-evenly false
+          (ctrl-head :id "logout" :icon "󰍃" :label "Log out" :active false
+                     :action "eww update expanded=${expanded == 'logout' ? '' : 'logout'}")
+          (box :class "ctrl-options" :orientation "vertical" :visible {expanded == "logout"}
+            (button :class "ctrl-opt" :onclick "niri msg action quit --skip-confirmation" (label :text "󰍃 Quit Niri" :xalign 0 :hexpand true))
+            (button :class "ctrl-opt" :onclick "loginctl terminate-user $USER" (label :text "󰗼 Log out user" :xalign 0 :hexpand true))))))
+
+    (box :class "quick-tools" :orientation "horizontal" :space-evenly false :spacing 6
+      (box :class "quick-group" :orientation "horizontal" :space-evenly false :spacing 6 :width 198
+        (button :class "quick-tool" :hexpand true
+                :onclick "nohup ~/.config/niri/scripts/clip.sh >/dev/null 2>&1 &"
+                :tooltip "Clipboard history"
+          (box :orientation "horizontal" :space-evenly false :halign "center" :valign "center" :spacing 4
+            (label :valign "center" :class "nerd" :text "󰅍")
+            (label :valign "center" :text "Clipboard")))
+        (button :class "quick-tool" :hexpand true
+                :onclick "nohup ncaptura screenshot region >/dev/null 2>&1 &"
+                :tooltip "Capture region"
+          (box :orientation "horizontal" :space-evenly false :halign "center" :valign "center" :spacing 4
+            (label :valign "center" :class "nerd" :text "󰄀")
+            (label :valign "center" :text "Screenshot"))))
+      (box :class "quick-group" :orientation "horizontal" :space-evenly false :spacing 6 :width 198
+        (button :class "quick-tool" :hexpand true
+                :onclick "nohup ~/.config/eww/scripts/ncaptura-record-toggle.sh >/dev/null 2>&1 &"
+                :tooltip "Record screen / Stop recording"
+          (box :orientation "horizontal" :space-evenly false :halign "center" :valign "center" :spacing 4
+            (label :valign "center" :class "nerd" :text "󰑊")
+            (label :valign "center" :text "Record")))
+        (button :class "quick-tool" :hexpand true
+                :onclick "nohup ncaptura ocr >/dev/null 2>&1 &"
+                :tooltip "OCR region"
+          (box :orientation "horizontal" :space-evenly false :halign "center" :valign "center" :spacing 4
+            (label :valign "center" :class "nerd" :text "󱄺")
+            (label :valign "center" :text "OCR")))))
+
+    (bangumi-widget)
+    (ai-chat)
+  )
+  )
+)

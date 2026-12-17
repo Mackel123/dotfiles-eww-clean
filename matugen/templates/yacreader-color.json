@@ -1,0 +1,67 @@
+{
+    "dialogIcons": {
+        "iconColor": "{{colors.tertiary.default.hex}}"
+    },
+    "goToFlowWidget": {
+        "editBackgroundColor": "{{base16.base00.default.hex}}",
+        "editBorderColor": "{{base16.base09.default.hex}}",
+        "editTextColor": "{{colors.on_background.default.hex}}",
+        "flowBackgroundColor": "{{colors.surface.default.hex}}",
+        "flowTextColor": "{{colors.on_background.default.hex}}",
+        "iconColor": "{{colors.on_background.default.hex}}",
+        "labelTextColor": "{{colors.on_background.default.hex}}",
+        "sliderBorderColor": "{{base16.base06.default.hex}}",
+        "sliderGrooveColor": "{{colors.surface_tint.default.hex}}",
+        "sliderHandleColor": "{{base16.base06.default.hex}}",
+        "toolbarBackgroundColor": "{{colors.background.default.hex}}"
+    },
+    "helpAboutDialog": {
+        "headingColor": "{{base16.base06.default.hex}}",
+        "linkColor": "{{base16.base02.default.hex}}"
+    },
+    "meta": {
+        "displayName": "Matugen",
+        "id": "user/db8e843c-85a4-43aa-8aec-e9028732e0b3",
+        "targetApp": "YACReader",
+        "variant": "dark",
+        "version": "10.0.0"
+    },
+    "shortcutsIcons": {
+        "iconColor": "{{colors.on_primary_container.default.hex}}"
+    },
+    "toolbar": {
+        "backgroundColor": "{{colors.surface_container_low.default.hex}}",
+        "checkedButtonColor": "{{colors.on_primary_container.default.hex}}",
+        "iconCheckedColor": "{{colors.outline.default.hex}}",
+        "iconColor": "{{colors.on_primary_fixed_variant.default.hex}}",
+        "iconDisabledColor": "{{colors.on_primary_fixed.default.hex}}",
+        "menuIndicatorColor": "{{colors.inverse_primary.default.hex}}",
+        "separatorColor": "{{colors.primary.default.hex}}"
+    },
+    "translator": {
+        "backgroundColor": "{{colors.surface.default.hex}}",
+        "borderColor": "{{colors.surface_tint.default.hex}}",
+        "iconColor": "{{colors.inverse_surface.default.hex}}",
+        "inputBackgroundColor": "{{colors.surface_container.default.hex}}",
+        "inputDarkerBackgroundColor": "colors.surface_container_lowest.hex",
+        "primaryTextColor": "{{colors.on_surface.default.hex}}",
+        "scrollbarHandleColor": "{{colors.outline.default.hex}}",
+        "secondaryTextColor": "{{colors.on_surface_variant.default.hex}}",
+        "selectionBackgroundColor": "{{base16.base01.default.hex}}"
+    },
+    "viewer": {
+        "defaultBackgroundColor": "{{colors.surface_container_low.default.hex}}",
+        "defaultTextColor": "{{colors.on_background.default.hex}}",
+        "infoBackgroundColor": "{{colors.secondary.default.hex}}",
+        "infoTextColor": "{{colors.secondary_container.default.hex}}"
+    },
+    "whatsNewDialog": {
+        "backgroundColor": "{{colors.background.default.hex}}",
+        "closeButtonColor": "{{base16.base04.default.hex}}",
+        "contentTextColor": "{{colors.on_surface_variant.default.hex}}",
+        "headerDecorationColor": "{{colors.tertiary.default.hex}}",
+        "headerTextColor": "{{colors.tertiary_container.default.hex}}",
+        "linkColor": "{{colors.tertiary.default.hex}}",
+        "versionTextColor": "{{colors.on_tertiary_fixed.default.hex}}"
+    }
+}

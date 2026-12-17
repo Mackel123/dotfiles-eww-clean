@@ -1,0 +1,71 @@
+(defpoll wp-current
+  :interval "1s"
+  :run-while {expanded == "wp"}
+  :initial '{"path":"","name":"","thumb":"","total":0,"tab":"local","index":0}'
+  "~/.config/eww/scripts/wallpaper.sh current")
+
+(defpoll wp-download
+  :interval "0.3s"
+  :run-while {expanded == "wp"}
+  :initial '{"active":false,"fraction":0,"percent":0,"status":"","error":"","dest":"","action":"","name":""}'
+  "~/.config/eww/scripts/wallpaper-download.sh progress")
+
+(defwidget wallpaper-panel []
+  (box :orientation "vertical" :space-evenly false :vexpand false :hexpand true
+    (box :class "wp-tabs" :orientation "horizontal" :space-evenly false :spacing 2 :hexpand true
+      (button :class "wp-tab ${wp-current.tab == 'local' ? 'on' : ''}" :hexpand true
+              :tooltip "Local wallpaper directory: ~/Pictures/Wallpaper"
+              :onclick "~/.config/eww/scripts/wallpaper-tab.sh local && eww update wp-rename-mode=false" "󰉏 Local")
+      (button :class "wp-tab ${wp-current.tab == 'wallhaven' ? 'on' : ''}" :hexpand true
+              :tooltip "Wallhaven · 昨日热门 · 4K · 动漫 · 静态"
+              :onclick "~/.config/eww/scripts/wallpaper-tab.sh wallhaven && eww update wp-rename-mode=false" "󰖟 Wallhaven"))
+
+    (box :class "wp-viewer" :orientation "horizontal" :space-evenly false :hexpand true :spacing 4
+      (button :class "wp-nav nerd" :onclick "~/.config/eww/scripts/wallpaper-nav.sh prev && eww update wp-rename-mode=false" "󰅁")
+      (box :class "wp-preview" :orientation "vertical" :space-evenly false :hexpand true
+        :tooltip "${wp-current.index + 1} / ${wp-current.total}"
+        (image :class "wp-img"
+               :visible {wp-current.thumb != ""}
+               :path "${wp-current.thumb ?: '~/.config/eww/assets/gamepad.png'}"
+               :image-width 320
+               :image-height 180)
+        (box :class "wp-download" :orientation "vertical" :space-evenly false
+             :visible {wp-download.active || wp-download.error != ""}
+          (box :orientation "horizontal" :space-evenly false :spacing 6
+            (label :class "wp-download-label"
+                   :text {wp-download.error != "" ? wp-download.error : wp-download.status}
+                   :hexpand true :xalign 0 :limit-width 30)
+            (label :class "wp-download-pct"
+                   :visible {wp-download.error == ""}
+                   :text "${wp-download.percent}%"))
+          (progress :class "wp-progress"
+                    :visible {wp-download.error == ""}
+                    :value {wp-download.percent} :hexpand true))
+        (box :class "wp-name-area" :orientation "vertical" :space-evenly false :hexpand true
+          (button :class "wp-name"
+                  :visible {wp-current.tab != "wallhaven" && wp-rename-mode == false}
+                  :tooltip "Click to rename this file"
+                  :onclick "eww update wp-rename-value='${wp-current.name}' && eww update wp-rename-mode=true"
+            (label :class "wp-name-text" :text {wp-current.name} :xalign 0.5 :limit-width 40))
+          (box :class "wp-rename-row" :orientation "horizontal" :space-evenly false :hexpand true
+               :visible {wp-current.tab != "wallhaven" && wp-rename-mode == true}
+            (input :class "wp-name-input" :hexpand true :value wp-rename-value
+                   :onchange "eww update wp-rename-value={}"
+                   :onaccept "~/.config/eww/scripts/wallpaper-rename.sh '${wp-current.path}' '${wp-rename-value}' && eww update wp-rename-mode=false")
+            (button :class "wp-name-cancel" :tooltip "Cancel rename"
+                    :onclick "eww update wp-rename-mode=false" "×"))
+          (label :class "wp-name" :visible {wp-current.tab == "wallhaven"}
+                 :text {wp-current.name} :xalign 0.5 :limit-width 40)))
+      (button :class "wp-nav nerd" :onclick "~/.config/eww/scripts/wallpaper-nav.sh next && eww update wp-rename-mode=false" "󰅂"))
+
+    (box :class "wp-actions" :orientation "horizontal" :space-evenly false :hexpand true :spacing 4
+      (box :orientation "horizontal" :space-evenly true :hexpand true
+           :visible {wp-current.tab == "local"}
+        (button :class "wp-action nerd" :hexpand true :onclick "~/.config/eww/scripts/wallpaper.sh open '${wp-current.path}'" "󰏌 Open")
+        (button :class "wp-action primary nerd" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/wallpaper-download.sh set '${wp-current.path}' >/dev/null 2>&1" "󰸉 Set as wallpaper"))
+      (box :orientation "horizontal" :space-evenly true :hexpand true
+           :visible {wp-current.tab == "wallhaven"}
+        (button :class "wp-action nerd" :hexpand true
+                :tooltip "Download to ~/Pictures/Wallpaper"
+                :onclick "setsid -f ~/.config/eww/scripts/wallpaper-download.sh download '${wp-current.path}' >/dev/null 2>&1" "󰇚 Download")
+        (button :class "wp-action primary nerd" :hexpand true :onclick "setsid -f ~/.config/eww/scripts/wallpaper-download.sh set '${wp-current.path}' >/dev/null 2>&1" "󰸉 Set as wallpaper")))))

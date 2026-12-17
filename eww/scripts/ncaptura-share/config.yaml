@@ -1,0 +1,6 @@
+translate:
+  # Bing currently returns 401 and public mozhi instances are unreachable here.
+  # Use the local Mozhi-compatible proxy backed by MyMemory.
+  backend: mozhi
+  mozhi_url: http://127.0.0.1:3929
+  engine: google

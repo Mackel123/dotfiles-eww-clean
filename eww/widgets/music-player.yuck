@@ -1,0 +1,47 @@
+(defpoll music-data
+  :interval "1s"
+  :initial '{"title":"Not playing","artist":"—","album":"—","state":"Stopped","art":"","art_bg":"","device":"","player":"","player_icon":"","progress":0,"c1":"#f5a97f","c2":"#cba6f7","c1d":"#3b302c","c2d":"#332d3c","on_gradient":"#17181c"}'
+  "~/.config/eww/scripts/music.sh")
+
+(defpoll music-lyrics
+  :interval "1s"
+  :initial '{"line1":"♪","line2":"Instrumental","line3":"♪","active":1}'
+  "~/.config/eww/scripts/music_lyrics.py")
+
+(defwidget music-player []
+  (box :class "music-card" :orientation "vertical" :space-evenly false
+       :style "background-image: url('${music-data.art_bg ?: '~/.config/eww/assets/gamepad.png'}');"
+    (box :class "music-top" :orientation "horizontal" :space-evenly false
+      (box :class "music-source" :orientation "horizontal" :halign "start" :valign "center"
+           :tooltip "Player: ${music-data.player ?: 'Unknown'}"
+        (image :class "music-source-icon"
+               :visible {music-data.player_icon != ""}
+               :path {music-data.player_icon ?: "~/.config/eww/assets/gamepad.png"}
+               :image-width 22 :image-height 22)
+        (label :class "music-source-name"
+               :visible {music-data.player_icon == ""}
+               :text {music-data.player != "" ? music-data.player : "󰝚"}
+               :limit-width 10))
+      (box :hexpand true)
+      (box :class "music-device" :orientation "horizontal" :space-evenly false :spacing 4
+           :visible {music-data.device != ""}
+        (label :class "nerd" :text "󰋋")
+        (label :text {music-data.device} :limit-width 15)))
+    (box :class "music-main" :orientation "horizontal" :space-evenly false
+      (box :class "music-info" :orientation "vertical" :space-evenly false :hexpand true
+        (label :class "music-title" :text {music-data.title} :xalign 0 :limit-width 24)
+        (label :class "music-artist" :text {music-data.artist} :xalign 0 :limit-width 28)
+        (box :class "music-lyrics" :orientation "vertical" :space-evenly false :spacing 1
+          (label :class "music-lyric ${music-lyrics.active == 0 ? 'active' : ''}" :text {music-lyrics.line1} :xalign 0 :limit-width 28)
+          (label :class "music-lyric ${music-lyrics.active == 1 ? 'active' : ''}" :text {music-lyrics.line2} :xalign 0 :limit-width 28)
+          (label :class "music-lyric ${music-lyrics.active == 2 ? 'active' : ''}" :text {music-lyrics.line3} :xalign 0 :limit-width 28)))
+      )
+    (box :class "music-controls" :orientation "vertical" :space-evenly false :spacing 6
+      (progress :class "music-progress" :value {music-data.progress} :hexpand true)
+      (box :class "music-buttons" :orientation "horizontal" :space-evenly false :spacing 4
+        (button :class "mc-btn nerd" :hexpand true :onclick "~/.config/eww/scripts/music-mode.sh shuffle" "󰒝")
+        (button :class "mc-btn nerd" :hexpand true :onclick "playerctl previous" "󰒮")
+        (button :class "mc-btn nerd" :hexpand true :onclick "playerctl play-pause"
+                (label :class "nerd" :text {music-data.state == "Playing" ? "󰏤" : "󰐊"}))
+        (button :class "mc-btn nerd" :hexpand true :onclick "playerctl next" "󰒭")
+        (button :class "mc-btn nerd" :hexpand true :onclick "~/.config/eww/scripts/music-mode.sh loop" "󰑖")))))

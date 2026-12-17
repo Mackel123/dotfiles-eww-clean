@@ -1,0 +1,2 @@
+{{colors.primary.default.hex}}
+{{colors.surface_container_low.default.hex}}

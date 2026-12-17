@@ -1,0 +1,4 @@
+window-rule {
+    match app-id="^org\\.wezfurlong\\.wezterm$"
+    open-floating true
+}

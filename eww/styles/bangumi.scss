@@ -1,0 +1,298 @@
+@import "../panel-colors";
+
+.bangumi {
+  /* Right-page has 8px side padding; cancel it plus 1px panel border so the
+     module itself sits a true 4px from each panel edge. */
+  margin-left: -9px;
+  margin-right: -9px;
+  padding: 8px 4px 0;
+}
+
+.bangumi-head {
+  margin-bottom: 4px;
+}
+
+.bg-filter-row {
+  margin-bottom: 6px;
+}
+
+.bangumi .section-title {
+  padding: 0;
+  color: $panel_text;
+}
+
+.bg-filter {
+  min-height: 0;
+  margin: 0;
+  padding: 2px 7px;
+  background-color: transparent;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text_muted;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.bg-filter:hover {
+  background-color: $panel_surface_high;
+  color: $panel_text;
+}
+
+.bg-filter.active {
+  background-color: $panel_accent;
+  border-color: $panel_accent;
+  color: $panel_on_accent;
+}
+
+.badge {
+  font-size: 9.5px;
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  padding: 2px 7px;
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.bg-cover-btn {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.bg-scroll {
+  background-color: rgba($panel_surface, 0.35);
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  padding: 8px;
+  margin: 2px 0 8px;
+}
+
+.bg-card {
+  background-color: $panel_surface;
+  border: 1px solid $panel_outline;
+  border-radius: 0;
+}
+
+.bg-cover-wrap {
+  background-color: $panel_surface_high;
+}
+
+.bg-cover {
+  background-color: $panel_surface_high;
+}
+
+.bg-info {
+  padding: 30px 12px 8px;
+  background-image: linear-gradient(
+    to top,
+    rgba(#0b0d11, 0.97) 0%,
+    rgba(#0b0d11, 0.84) 35%,
+    rgba(#0b0d11, 0.32) 72%,
+    rgba(#0b0d11, 0.0) 100%
+  );
+}
+
+.bg-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: $panel_text_strong;
+  margin-right: 8px;
+}
+
+.bg-score {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: $panel_accent;
+}
+
+.bg-meta {
+  font-size: 10.5px;
+  color: $panel_text;
+  margin-top: 3px;
+}
+
+.bg-tags { margin-top: 4px; }
+
+.bg-tag {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: $panel_text;
+  background-color: $panel_surface_high;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  padding: 1px 5px;
+  margin-right: 4px;
+}
+
+.bg-desc {
+  font-size: 10.5px;
+  color: $panel_text_muted;
+  margin-top: 4px;
+}
+
+/* Keep the title row clean; the count sits at the right of the filter row. */
+.bangumi-head { margin-bottom: 3px; }
+
+/* Filter row: fill the full card width; labels stay readable with the count at right. */
+.bg-filter { padding: 2px 6px; font-size: 9.5px; }
+.bg-filter-row .badge { padding: 2px 5px; font-size: 9.5px; }
+
+/* Give the count label room while keeping the buttons stretched. */
+.bg-filter { padding: 2px 3px; }
+.bg-filter-row .badge { padding: 1px 4px; font-size: 9px; }
+
+/* Fit all six filters plus the "N titles" unit without clipping. */
+.bg-filter { padding: 2px 2px; font-size: 8.5px; }
+.bg-filter-row .badge { padding: 1px 3px; font-size: 8.5px; }
+
+
+/* Reserve a fixed count area, then let the six filters fill the rest. */
+.bg-filter { padding: 2px 4px; font-size: 9px; }
+.bg-filter-row .badge { padding: 1px 3px; font-size: 9px; }
+
+/* Mikan Project quick search link, top-right of each card */
+.bg-mikan {
+  min-height: 0;
+  margin: 6px;
+  padding: 2px 6px;
+  background-color: $panel_accent;
+  border: 1px solid $panel_outline;
+  border-radius: 0;
+  color: $panel_on_accent;
+  font-size: 9px;
+  font-weight: 700;
+}
+.bg-mikan:hover {
+  background-color: $panel_surface_high;
+  color: $panel_text;
+}
+.bg-mikan label {
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+}
+
+/* Four external anime site links, stacked over the card's top-right corner. */
+.bg-site-links {
+  margin: 6px;
+  padding: 4px;
+  background-color: rgba($surface_container_low, 0.78);
+  border: 1px solid rgba($primary, 0.35);
+}
+.bg-site-btn {
+  min-height: 0;
+  padding: 2px 6px;
+  background-color: $surface_container_high;
+  border: 1px solid rgba($primary, 0.65);
+  border-radius: 0;
+  color: $primary;
+  font-size: 8.5px;
+  font-weight: 600;
+}
+.bg-site-btn.primary {
+  background-color: $primary;
+  border-color: $primary;
+  color: $on_primary;
+}
+.bg-site-btn:hover {
+  background-color: $primary;
+  border-color: $primary;
+  color: $on_primary;
+}
+.bg-site-label {
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+}
+.bg-site-btn:hover .bg-site-label { color: $on_primary; }
+
+/* Keep wheel scrolling, but remove the visible Bangumi scrollbar. */
+.bg-scroll scrollbar {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+}
+
+/* Ensure Eww's overlay scrollbar nodes are hidden inside the Bangumi list. */
+.bg-scroll scrollbar.vertical,
+.bg-scroll scrollbar.overlay-indicator,
+.bg-scroll scrollbar.trough,
+.bg-scroll scrollbar slider {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+}
+
+/* Clean overlay: no overall backing; each external link has its own accent. */
+.bg-site-links {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+.site-mikan {
+  background-color: $primary;
+  border-color: $primary;
+  color: $on_primary;
+}
+.site-girigiri {
+  background-color: $secondary;
+  border-color: $secondary;
+  color: $on_secondary;
+}
+.site-xifan {
+  background-color: $tertiary;
+  border-color: $tertiary;
+  color: $on_tertiary;
+}
+.bg-site-btn:hover {
+  background-color: $surface_container_highest;
+  border-color: $on_surface;
+  color: $on_surface;
+}
+
+/* Avoid reserving a gutter for the hidden scrollbar so cards stay centered. */
+.bg-scroll {
+  -GtkScrolledWindow-overlay-scrolling: true;
+}
+
+/* Site buttons hug their own label: 5px horizontal padding only. */
+.bg-site-btn {
+  padding: 2px 5px;
+  min-width: 0;
+}
+
+.site-bangumimoe {
+  background-color: $primary_container;
+  border-color: $primary_container;
+  color: $on_primary_container;
+}
+.site-nyaa {
+  background-color: $secondary_container;
+  border-color: $secondary_container;
+  color: $on_secondary_container;
+}
+.site-animesgarden {
+  background-color: $tertiary_container;
+  border-color: $tertiary_container;
+  color: $on_tertiary_container;
+}
+.site-anisnatch {
+  background-color: $error_container;
+  border-color: $error_container;
+  color: $on_error_container;
+}
+.bg-site-sep {
+  min-height: 1px;
+  margin: 2px 0;
+  background-color: rgba($primary, 0.45);
+}
+

@@ -1,0 +1,19 @@
+/* === 4. 阅读窗口正文与撰写窗口 (Message Pane & Compose) === */
+@-moz-document url-prefix("about:blank"), url-prefix("mailbox://"), url-prefix("imap://"), url-prefix("news://") {
+  body {
+    background-color: {{colors.surface.default.hex}} !important;
+    color: {{colors.on_surface.default.hex}} !important;
+  }
+
+  a {
+    color: {{colors.primary.default.hex}} !important;
+  }
+
+  /* 邮件引用回复的竖线与颜色 */
+  blockquote[type="cite"] {
+    border-left: 3px solid {{colors.primary.default.hex}} !important;
+    color: {{colors.on_surface_variant.default.hex}} !important;
+    background-color: {{colors.surface_container_low.default.hex}} !important;
+    padding: 4px 10px !important;
+  }
+}

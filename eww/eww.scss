@@ -1,0 +1,317 @@
+@import "colors";
+@import "panel-colors";
+@import "styles/notif";
+@import "styles/music";
+@import "styles/monitor";
+@import "styles/control";
+@import "styles/bangumi";
+@import "styles/ai";
+@import "styles/wallpaper";
+
+* {
+  font-family: "JetBrainsMono Nerd Font Mono", "Symbols Nerd Font", "Noto Sans CJK SC", sans-serif;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.nerd {
+  font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", monospace;
+}
+
+/* Panel typography: Maple Mono (with Nerd/CJK coverage); desktop widgets keep their original fonts */
+.panel, .panel box, .panel label, .panel button, .panel input, .panel scroll {
+  font-family: "Maple Mono NF", "Maple Mono", "Maple Mono NF CN", "Noto Sans CJK SC", "Symbols Nerd Font", monospace;
+}
+
+.panel .nerd {
+  font-family: "Maple Mono NF", "Symbols Nerd Font", monospace;
+}
+
+window {
+  background-color: transparent;
+  background-image: none;
+}
+
+button, box, label, scrollbar, scroll, input, image {
+  border-radius: 0;
+}
+
+.desktop-canvas { background-color: transparent; }
+.icon-item {
+  padding: 8px 6px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+}
+.icon-item:hover { background-color: rgba($primary, 0.22); }
+.icon-item.selected {
+  background-color: rgba($primary, 0.32);
+  border: 1px solid rgba($primary, 0.85);
+}
+.icon-item:active { background-color: rgba($primary, 0.45); }
+.icon-img { margin-bottom: 6px; }
+.icon-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: $on_surface;
+  background-color: rgba($surface_container, 0.78);
+  border-radius: 6px;
+  padding: 3px 8px;
+  min-width: 80px;
+}
+
+.ctx-menu {
+  background-color: $menu_bg;
+  border: none;
+  border-radius: 10px;
+  padding: 5px;
+}
+.ctx-item {
+  font-size: 13px;
+  color: $on_surface;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.ctx-item:hover { background-color: $menu_hover; color: $on_primary; }
+.ctx-danger:hover { background-color: rgba($error, 0.25); color: $error; }
+.ctx-cancel { color: $on_surface_variant; }
+.ctx-sep {
+  min-height: 1px;
+  background-color: rgba($outline, 0.25);
+  margin: 4px 6px;
+}
+
+window.desktop-bg-win { background-color: rgba(0, 0, 0, 0.005); }
+window.layer-popup-menu {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+.menu-box {
+  background-color: $menu_bg;
+  border: none;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: none;
+}
+button.menu-btn {
+  font-size: 13px;
+  color: $on_surface;
+  padding: 7px 12px;
+  margin: 2px 0px;
+  border-radius: 6px;
+  border: none;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  outline: none;
+  text-shadow: none;
+}
+button.menu-btn label {
+  font-family: "Maple Mono NF", "Maple Mono", "Symbols Nerd Font", monospace;
+  font-size: 13px;
+  color: $on_surface;
+  background-color: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+button.menu-btn:hover,
+button.menu-btn:focus,
+button.menu-btn:active {
+  background-color: $menu_hover;
+  background-image: none;
+  border: none;
+  border-color: transparent;
+  box-shadow: none;
+  outline: none;
+  text-shadow: none;
+}
+button.menu-btn:hover label,
+button.menu-btn:focus label,
+button.menu-btn:active label {
+  color: $on_primary;
+  background-color: transparent;
+  background-image: none;
+  text-shadow: none;
+  box-shadow: none;
+}
+separator.menu-sep {
+  min-height: 1px;
+  background-color: rgba($outline, 0.30);
+  margin: 5px 8px;
+}
+
+.hud-wrapper { background-color: transparent; }
+.gamepad-container {
+  background-color: rgba($surface_container, 0.85);
+  border: 1px solid rgba($primary, 0.65);
+  border-radius: 0px;
+  padding: 14px 16px;
+  color: $on_surface;
+  font-family: "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
+}
+.gamepad-icon { margin-bottom: 10px; }
+.info-title { font-size: 13px; font-weight: bold; color: $primary; margin-bottom: 4px; }
+.info-line { font-size: 12px; color: $on_surface_variant; margin-bottom: 3px; }
+.info-game { font-size: 12px; color: $primary; font-weight: bold; }
+.sys-container {
+  margin-top: 8px;
+  background-color: rgba($surface_container, 0.85);
+  border: 1px solid rgba($primary, 0.65);
+  border-radius: 0px;
+  padding: 12px 16px;
+  color: $on_surface;
+  font-family: "Noto Sans CJK SC", "JetBrainsMono Nerd Font", sans-serif;
+}
+.sys-header {
+  font-size: 13px;
+  font-weight: bold;
+  color: $primary;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba($outline, 0.3);
+}
+.sys-row { margin-bottom: 4px; }
+.sys-val { font-size: 12px; color: $on_surface; }
+.sys-val-danger { font-size: 12px; font-weight: bold; color: $error; }
+.sys-warning-box {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background-color: rgba($error, 0.22);
+  border: 1px solid $error;
+  border-radius: 0px;
+}
+.sys-warning-text { font-size: 11px; font-weight: bold; color: $error; }
+.hw-specs-box { margin-bottom: 2px; }
+.hud-divider {
+  min-height: 1px;
+  background-color: rgba($primary, 0.45);
+  margin: 8px 0px;
+}
+.hw-icon {
+  min-width: 20px;
+  margin-right: 10px;
+  font-size: 20px;
+  color: $primary;
+}
+
+.ed-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba($on_surface, 0.65) 0px,
+    rgba($on_surface, 0.65) 3px,
+    transparent 3px,
+    transparent 13px
+  );
+}
+.ed-cal-card { background-color: $primary; padding: 27px 30px; }
+.ed-cal-day { font-size: 69px; font-weight: 800; color: $on_primary; }
+.ed-cal-month { font-size: 20px; font-weight: 700; color: $on_primary; margin-top: 6px; }
+.ed-cal-year { font-size: 16px; font-weight: 600; color: rgba($on_primary, 0.85); }
+
+.ed-sub-white { font-size: 22px; font-weight: 700; color: $on_surface; }
+.ed-sub-accent { font-size: 22px; font-weight: 700; color: $primary; }
+.ed-hero-title, .ed-hero-user {
+  font-size: 42px;
+  font-weight: 900;
+  color: $on_surface;
+  margin-top: 6px;
+}
+.ed-weather-desc { font-size: 18px; color: $on_surface_variant; margin-top: 18px; }
+.ed-time-pill {
+  background-color: $primary;
+  color: $on_primary;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 8px 21px;
+  border-radius: 999px;
+  margin-top: 21px;
+}
+.ed-gauges { margin-top: 33px; }
+.ed-ring, .ed-ring-inner {
+  color: $primary;
+  background-color: rgba($on_surface, 0.15);
+}
+.ed-g-title { font-size: 16px; color: $on_surface_variant; }
+.ed-g-val { font-size: 18px; font-weight: 700; color: $on_surface; }
+
+.vis-container { background-color: transparent; }
+.vis-song-pill {
+  background-color: rgba($background, 0.70);
+  border: none;
+  border-radius: 0px;
+  padding: 12px 32px;
+}
+.vis-song-pill:hover { background-color: rgba($surface_container, 0.70); border: none; }
+
+/* The clickable label inside the song pill must not draw its own second button background. */
+.vis-song-pill button,
+.vis-song-pill button:hover,
+.vis-song-pill button:active,
+.vis-song-pill button:focus {
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.vis-song-text {
+  font-family: "Playfair Display", "Cormorant Garamond", "Georgia", "Noto Serif CJK SC", "JetBrainsMono Nerd Font", serif;
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 700;
+  color: $on_background;
+}
+
+.panel {
+  background-color: $panel_bg;
+  border: 1px solid $panel_outline;
+  border-radius: 0;
+  color: $panel_text;
+}
+.page-switch {
+  padding: 3px 8px;
+  border-bottom: 1px solid $panel_outline_variant;
+}
+.switch-btn {
+  min-height: 0;
+  padding: 3px 4px;
+  background-color: $panel_surface;
+  color: $panel_text;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+.switch-btn:hover { background-color: $panel_surface_high; }
+.switch-btn.active {
+  background-color: $panel_accent;
+  color: $panel_on_accent;
+  border-color: $panel_accent;
+}
+.section-title {
+  font-size: 11px;
+  color: $panel_text_muted;
+  font-weight: 600;
+  padding: 6px 10px 3px;
+}
+
+.notif-clear-all-btn {
+  background-color: transparent;
+  border: 1px solid $panel_outline_variant;
+  border-radius: 0;
+  color: $panel_text_muted;
+  font-size: 10px;
+  min-height: 0;
+  padding: 3px 6px;
+}
+.notif-clear-all-btn:hover {
+  background-color: rgba($panel_error, 0.16);
+  color: $panel_error;
+  border-color: rgba($panel_error, 0.5);
+}

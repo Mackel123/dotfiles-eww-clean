@@ -1,0 +1,227 @@
+(defvar bg-category "season")
+(defvar bg-tag "all")
+
+(defpoll bangumi-season
+  :interval "30m"
+  :run-while {bg-category == "season"}
+  :initial '{"items":[],"yuri":[]}'
+  "~/.config/eww/scripts/bangumi.sh season")
+
+(defpoll bangumi-top
+  :interval "30m"
+  :run-while {bg-category == "top"}
+  :initial '{"items":[],"yuri":[]}'
+  "~/.config/eww/scripts/bangumi.sh top")
+
+(defpoll bangumi-annual
+  :interval "30m"
+  :run-while {bg-category == "annual"}
+  :initial '{"items":[],"yuri":[]}'
+  "~/.config/eww/scripts/bangumi.sh annual")
+
+(defpoll bangumi-weekly
+  :interval "30m"
+  :run-while {bg-category == "weekly"}
+  :initial '{"items":[],"yuri":[]}'
+  "~/.config/eww/scripts/bangumi.sh weekly")
+
+(defwidget bg-card [item]
+  (box :class "bg-card"
+       :orientation "vertical"
+       :space-evenly false
+       :width 404
+       :halign "center"
+    (overlay :width 402 :height 200
+      (button :class "bg-cover-btn" :hexpand true
+              :tooltip "Open Bangumi page in browser"
+              :onclick "xdg-open 'https://bgm.tv/subject/${item.id}'"
+        (box :class "bg-cover-wrap" :width 402 :height 200
+          (image :class "bg-cover"
+                 :path "${item.cover ?: '~/.config/eww/assets/gamepad.png'}"
+                 :image-width 402
+                 :image-height 200
+                 :preserve-aspect-ratio false)))
+      (box :class "bg-info"
+           :orientation "vertical"
+           :space-evenly false
+           :valign "end"
+           :width 402
+        (box :orientation "horizontal" :space-evenly false
+          (label :class "bg-title"
+                 :halign "start"
+                 :hexpand false
+                 :limit-width 26
+                 :text "${item.title}")
+          (label :class "bg-score"
+                 :halign "start"
+                 :text "★ ${item.score}"))
+        (label :class "bg-meta"
+               :halign "start"
+               :limit-width 36
+               :text "${item.meta}")
+        (box :class "bg-tags" :orientation "horizontal" :space-evenly false
+             :visible {arraylength(item.tags) > 0}
+          (for tag in {item.tags}
+            (label :class "bg-tag" :text "${tag}")))
+        (label :class "bg-desc"
+               :halign "start"
+               :hexpand true
+               :limit-width 58
+               :text "${item.summary}"))
+      (box :class "bg-site-links" :orientation "vertical" :space-evenly false :spacing 3
+           :halign "end" :valign "start"
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-anisnatch"
+                  :tooltip "Open this anime on AniSnatch"
+                  :onclick "~/.config/eww/scripts/open-anisnatch.sh ${item.id} &"
+            (label :class "bg-site-label" :text "AniSnatch")))
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-girigiri"
+                  :tooltip "Open Girigiri"
+                  :onclick "xdg-open '${item.girigiri}'"
+            (label :class "bg-site-label" :text "Girigiri愛動漫")))
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-xifan"
+                  :tooltip "Search this title on 稀饭动漫 Next"
+                  :onclick "xdg-open '${item.xifan}'"
+            (label :class "bg-site-label" :text "稀饭动漫")))
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-mikan"
+                  :tooltip "Search this title on Mikan Project"
+                  :onclick "xdg-open '${item.mikan}'"
+            (label :class "bg-site-label" :text "蜜柑计划")))
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-bangumimoe"
+                  :tooltip "Open Bangumi Moe"
+                  :onclick "xdg-open 'https://bangumi.moe/'"
+            (label :class "bg-site-label" :text "Bangumi Moe")))
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-nyaa"
+                  :tooltip "Open Nyaa"
+                  :onclick "xdg-open 'https://nyaa.si/'"
+            (label :class "bg-site-label" :text "Nyaa")))
+        (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
+          (button :class "bg-site-btn site-animesgarden"
+                  :tooltip "Open Animes Garden"
+                  :onclick "xdg-open 'https://animes.garden/'"
+            (label :class "bg-site-label" :text "Animes Garden")))))))
+
+
+(defwidget bangumi-widget []
+  (box :class "bangumi"
+       :orientation "vertical"
+       :space-evenly false
+       :hexpand true
+    (box :class "bangumi-head"
+         :orientation "horizontal"
+         :space-evenly false
+         :spacing 6
+      (label :class "section-title"
+             :halign "start"
+             :hexpand true
+             :text {bg-category == "season" ? "Bangumi · This season" : bg-category == "top" ? "Bangumi · Highest rated" : bg-category == "annual" ? "Bangumi · Annual best" : "Bangumi · Updated this week"}))
+    (box :class "bg-filter-row" :width 422 :halign "center" :orientation "horizontal" :space-evenly false :spacing 1
+      (box :orientation "horizontal" :space-evenly false :spacing 1
+      (button :width 61 :class "bg-filter ${bg-category == 'season' ? 'active' : ''}"
+              :tooltip "Current season"
+              :onclick "eww update bg-category=season" "Season")
+      (button :width 45 :class "bg-filter ${bg-category == 'top' ? 'active' : ''}"
+              :tooltip "All-time highest rated"
+              :onclick "eww update bg-category=top" "Top")
+      (button :width 61 :class "bg-filter ${bg-category == 'annual' ? 'active' : ''}"
+              :tooltip "Highest rated of the previous year"
+              :onclick "eww update bg-category=annual" "Annual")
+      (button :width 65 :class "bg-filter ${bg-category == 'weekly' ? 'active' : ''}"
+              :tooltip "Updated this week"
+              :onclick "eww update bg-category=weekly" "Weekly")
+      (button :width 55 :class "bg-filter ${bg-tag == 'yuri' ? 'active' : ''}"
+              :tooltip "Show only works tagged Yuri"
+              :onclick "eww update bg-tag=yuri" "Yuri")
+      (button :width 51 :class "bg-filter ${bg-tag == 'all' ? 'active' : ''}"
+              :tooltip "Show all works"
+              :onclick "eww update bg-tag=all" "All")
+      )
+      (box :hexpand true)
+      (box :class "bg-count" :orientation "horizontal" :space-evenly false
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "season" && bg-tag == "all"}
+             :text "${arraylength(bangumi-season.items)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "season" && bg-tag == "yuri"}
+             :text "${arraylength(bangumi-season.yuri)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "top" && bg-tag == "all"}
+             :text "${arraylength(bangumi-top.items)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "top" && bg-tag == "yuri"}
+             :text "${arraylength(bangumi-top.yuri)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "annual" && bg-tag == "all"}
+             :text "${arraylength(bangumi-annual.items)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "annual" && bg-tag == "yuri"}
+             :text "${arraylength(bangumi-annual.yuri)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "weekly" && bg-tag == "all"}
+             :text "${arraylength(bangumi-weekly.items)} titles")
+      (label :class "badge" :halign "end"
+             :visible {bg-category == "weekly" && bg-tag == "yuri"}
+             :text "${arraylength(bangumi-weekly.yuri)} titles")
+      )
+      )
+    (scroll :class "bg-scroll"
+            :halign "center"
+            :vscroll true
+            :hscroll false
+            :height 442
+      (box :orientation "vertical"
+           :space-evenly false
+           :spacing 8
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "season" && bg-tag == "all"}
+          (for item in {bangumi-season.items}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "season" && bg-tag == "yuri"}
+          (for item in {bangumi-season.yuri}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "top" && bg-tag == "all"}
+          (for item in {bangumi-top.items}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "top" && bg-tag == "yuri"}
+          (for item in {bangumi-top.yuri}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "annual" && bg-tag == "all"}
+          (for item in {bangumi-annual.items}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "annual" && bg-tag == "yuri"}
+          (for item in {bangumi-annual.yuri}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "weekly" && bg-tag == "all"}
+          (for item in {bangumi-weekly.items}
+            (bg-card :item item)))
+        (box :orientation "vertical"
+             :halign "center"
+             :spacing 10
+             :visible {bg-category == "weekly" && bg-tag == "yuri"}
+          (for item in {bangumi-weekly.yuri}
+            (bg-card :item item)))))))

@@ -1,0 +1,20 @@
+// Non-generated panel palette aliases. The color source is colors.scss,
+// which Matugen now writes directly (see [templates.eww] in matugen/config.toml).
+@import "colors";
+
+$panel_bg: rgba($background, 0.85);
+$panel_bg_deep: $surface_container_lowest;
+$panel_surface: $surface_container;
+$panel_surface_low: $surface_container_low;
+$panel_surface_high: $surface_container_high;
+$panel_surface_highest: $surface_container_highest;
+$panel_outline: $outline_variant;
+$panel_outline_variant: $outline_variant;
+$panel_text: $on_surface;
+$panel_text_strong: $on_surface;
+$panel_text_muted: $on_surface_variant;
+$panel_accent: $primary;
+$panel_accent_strong: $primary;
+$panel_on_accent: $on_primary;
+$panel_error: $error;
+$panel_urgent: $error;
