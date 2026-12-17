@@ -21,9 +21,15 @@ sudo pacman -Syu --needed \
 
 ```bash
 paru -S --needed \
-  vsfetch waycorner ncaptura-git vimma-bin swaylock-fancy-git \
+  vsfetch waycorner vimma-bin swaylock-fancy-git \
   deepseek-harness-bin helium-browser-bin yesplaymusic-bin \
   go-musicfox-git netease-cloud-music-gtk4
+```
+
+### 手动构建
+
+```text
+ncaptura
 ```
 
 ### 服务
