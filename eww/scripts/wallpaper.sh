@@ -1,6 +1,12 @@
 #!/bin/bash
 source "$HOME/.config/eww/secrets.conf" 2>/dev/null
 
+# Eww daemon may not inherit NIRI_SOCKET from niri.
+if [ -z "${NIRI_SOCKET:-}" ]; then
+  NIRI_SOCKET=$(ls -t "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"/niri.wayland-*.sock 2>/dev/null | head -n1)
+fi
+[ -n "${NIRI_SOCKET:-}" ] && export NIRI_SOCKET
+
 WP_DIR="$HOME/Pictures/Wallpaper"
 STATE="$HOME/.cache/eww-wallpaper-state.json"
 CACHE_DIR="$HOME/.cache/eww-wallpapers"
@@ -160,9 +166,9 @@ case "$1" in
     pkill -x swaybg 2>/dev/null
     sleep 0.1
     if command -v niri >/dev/null 2>&1; then
-      niri msg action spawn -- swaybg -i "$blurred" -m fill >/dev/null 2>&1 &
+      niri msg action spawn -- swaybg -i "$blurred" -m fill >/dev/null 2>&1 ||         setsid -f swaybg -i "$blurred" -m fill >/dev/null 2>&1
     else
-      swaybg -i "$blurred" -m fill >/dev/null 2>&1 &
+      setsid -f swaybg -i "$blurred" -m fill >/dev/null 2>&1
     fi
     echo "ok: $src"
     ;;
