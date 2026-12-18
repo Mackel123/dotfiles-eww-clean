@@ -1,0 +1,75 @@
+# Take a look at the mako manpage with the command:
+#   man 5 mako
+# To view all configuration options.
+#matugen color
+
+font=JetBrainsMono Nerd Font Mono:size=8
+format=<span size="9.5pt" line_height="1.25"><b>%s</b></span> <span size="7pt">%a</span>\n<span size="8pt">%b</span>
+sort=-time
+output=HDMI-A-1
+layer=overlay
+#background-color=#0d0d0d90
+width=400
+height=110
+margin=10
+padding=9,10,8,10
+border-size=1
+#border-color=#f8f546
+border-radius=0
+icons=1
+max-icon-size=32
+default-timeout=30000
+ignore-timeout=0
+max-history=5000
+#
+#[urgency=normal]
+#border-color=#657136
+#
+#[urgency=high]
+#border-color=#4f5953
+#default-timeout=0
+#
+#[app-name=lightcord]
+#border-color=#f2e0d0
+#
+#[summary~="log-.*"]
+#border-color=#728c14
+#
+#[app-name=lightcord summary~="(.*(^| )orz|ORZ|sto|STO|otl|OTL( |$).*)"]
+#invisible=1
+#
+#[category=mpd]
+#default-timeout=2000
+#group-by=category
+#
+##[mode=do-not-disturb]
+##invisible=1
+##on-notify=none
+#
+##[mode=silent]
+##on-notify=none
+
+include=~/.config/mako/mako-colors
+
+# Eww panel is using its own notification view; hide mako popups but keep
+# the notification in mako's history for the panel.
+[mode=panel-open]
+# Keep popups hidden and behind the Eww panel so an invisible notification
+# window cannot intercept clicks on the panel's Dismiss/Open/Clear buttons.
+invisible=1
+layer=background
+
+[app-name="News · 时政"]
+on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id
+
+[app-name="News · 经济"]
+on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id
+
+[app-name="News · 社会"]
+on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id
+
+[app-name="News · 自然灾害"]
+on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id
+
+[app-name="News · 刑事"]
+on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id

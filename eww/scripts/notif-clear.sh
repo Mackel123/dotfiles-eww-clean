@@ -15,6 +15,11 @@ ids=$(jq -r --arg scope "$scope" '
     (.yesterday // [])[] | .id
   elif $scope == "older" then
     (.older // [])[] | .id
+  elif ($scope | contains("|")) then
+    ($scope | split("|")) as $parts
+    | (.[$parts[0]] // [])[]
+    | select((.app // "") == $parts[1])
+    | .id
   else empty end
 ' <<<"$data" 2>/dev/null)
 

@@ -119,7 +119,10 @@ jq -cn --slurpfile tsc "$CACHE" --slurpfile dsc "$DISMISSED" --slurpfile expsc "
       ),
       live: ((.id | tostring) as $nid | ($liveids | index($nid)) != null)
     }
-  ) | map(select(($x[(.id|tostring)] // null) == null)) | sort_by(-.ts)) as $all |
+  ) | map(select(
+        (($x[(.id|tostring)] // null) == null)
+        and (.live == true or (($now - .ts) <= 604800))
+      )) | sort_by(-.ts)) as $all |
   ($all | map(select(.app == "NIRI" and (.summary | test("screenshot"; "i")))) | sort_by(.id)) as $shots |
   (($shot_files[0:($shots | length)]) | reverse) as $shot_paths |
   ($all | map(

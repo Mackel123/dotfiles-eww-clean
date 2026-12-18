@@ -9,11 +9,12 @@
   "~/.config/eww/scripts/notif-filter.sh read")
 
 (defwidget notif-item [item]
-  (box :class "notif-item ${item.urgency == 'critical' ? 'urgent' : ''}"
-       :style "border-left: 3px solid ${item.app_color ?: '#feb877'};"
+  (box :class "notif-item ${item.urgency == 'critical' ? 'urgent' : ''} ${item.is_news ? 'news-card' : ''} ${item.news_class ?: ''}"
+       :style {item.is_news ? "" : "border-left: 3px solid ${item.app_color ?: '#feb877'};"}
        :orientation "vertical" :space-evenly false
     (button :class "notif-main-btn" :hexpand true
-            :onclick "~/.config/eww/scripts/notif-open.sh ${item.id}"
+            :timeout "30s"
+            :onclick "setsid -f ~/.config/eww/scripts/notif-open.sh ${item.id} >/dev/null 2>&1"
       (box :orientation "vertical" :space-evenly false
         (box :orientation "horizontal" :space-evenly false
           (image :class "notif-icon-img" :path {item.icon_path} :image-width 20 :image-height 20
@@ -31,15 +32,22 @@
       (button :class "notif-group-toggle"
               :tooltip "Expand or collapse notifications from this app"
               :onclick "~/.config/eww/scripts/notif-toggle-group.sh '${item.group_key}'"
-        (label :text {item.group_label})))
+        (label :text {item.group_label}))
+      (button :class "notif-group-clear"
+              :timeout "60s"
+              :tooltip "Clear all notifications from this app"
+              :onclick "setsid -f ~/.config/eww/scripts/notif-clear.sh '${item.group_key}' >/dev/null 2>&1"
+        (label :text "Clear")))
     (box :class "notif-actions" :orientation "horizontal" :space-evenly false :spacing 6
       (button :class "na"
               :hexpand true
-              :onclick "~/.config/eww/scripts/notif-dismiss.sh ${item.id}" "󰅖 Dismiss")
+              :timeout "30s"
+              :onclick "setsid -f ~/.config/eww/scripts/notif-dismiss.sh ${item.id} >/dev/null 2>&1" "󰅖 Dismiss")
       (button :class "na primary"
               :hexpand true
-              :visible {item.primary_action != "" || item.desktop_entry != "" || item.open_path != "" || item.app == "NEWS"}
-              :onclick "~/.config/eww/scripts/notif-open.sh ${item.id}" "󰏌 Open"))))
+              :visible {item.primary_action != "" || item.desktop_entry != "" || item.open_path != "" || item.is_news}
+              :timeout "30s"
+              :onclick "setsid -f ~/.config/eww/scripts/notif-open.sh ${item.id} >/dev/null 2>&1" "󰏌 Open"))))
 
 (defwidget notif-group [title items group]
   (box :orientation "vertical" :space-evenly false

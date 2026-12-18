@@ -63,6 +63,8 @@
   margin-top: 3px;
 }
 .notif-group-control { margin-top: 5px; }
+.notif-group-clear { min-height: 0; padding: 2px 8px; font-size: 9.5px; background-color: transparent; color: $panel_accent; border: 0; }
+.notif-group-clear:hover { background-color: $panel_surface_highest; }
 .notif-group-toggle {
   min-height: 0;
   padding: 2px 7px;
