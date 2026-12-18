@@ -29,11 +29,17 @@ open_path=$(jq -r '.open_path // ""' <<<"$item")
 if [[ "$app" == NEWS* ]]; then
   cache="$HOME/.cache/eww-news.json"
   if [ -s "$cache" ] && [ -n "$summary" ]; then
-    news_id=$(jq -r --arg title "$summary" '[.items[]? | select(.title == $title)][0].id // empty' "$cache" 2>/dev/null)
+    news_id=$(jq -r --arg title "$summary" '
+      def norm: gsub("\\s+"; " ") | gsub("^\\s+|\\s+$"; "");
+      ([.items[]? | select((.title | norm) == ($title | norm))][0].id)
+      // ([.items[]? | select((.title | length) > 8 and (((.title | norm) | contains($title | norm)) or (($title | norm) | contains(.title | norm))))][0].id)
+      // empty' "$cache" 2>/dev/null)
     if [ -n "$news_id" ]; then
       y=$(python3 ~/.config/eww/scripts/news-notif-position.py "$id" "$app" 2>/dev/null || true)
       ~/.config/eww/scripts/news-open.sh "$news_id" "$y"
       printf '%s id=%s news-preview=%s y=%s\n' "$(date +%T)" "$id" "$news_id" "$y" >>"$LOG"
+    else
+      printf '%s id=%s news-miss title=%s\n' "$(date +%T)" "$id" "$summary" >>"$LOG"
     fi
   fi
   exit 0
