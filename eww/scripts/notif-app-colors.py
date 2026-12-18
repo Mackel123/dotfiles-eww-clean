@@ -78,6 +78,14 @@ def matugen_scheme(icon_path):
         return []
 
 
+
+def otp_for(item):
+    if str(item.get("app") or "").upper() != "THUNDERBIRD":
+        return ""
+    summary = str(item.get("summary") or "")
+    match = re.search(r"(?:验证码|OTP|code)\s*[:：]?\s*([A-Za-z0-9-]{4,8})", summary, re.I)
+    return match.group(1).strip("-") if match else ""
+
 def main():
     try:
         data = json.load(sys.stdin)
@@ -126,6 +134,7 @@ def main():
                     cls = news_class(str(item.get("app") or ""))
                     item["is_news"] = bool(cls)
                     item["news_class"] = cls
+                    item["otp"] = otp_for(item)
 
     for app in order:
         if app in cache:
@@ -156,6 +165,7 @@ def main():
             if isinstance(item, dict):
                 key = str(item.get("app") or item.get("desktop_entry") or "unknown")
                 item["app_color"] = cache.get(key) or fallback_palette()[0]
+                item.setdefault("otp", "")
 
     save_cache(cache)
     print(json.dumps(data, ensure_ascii=False))

@@ -24,7 +24,5 @@
                :wrap true :xalign 0
                :visible {news-selected.content_is_fallback})))
     (box :class "news-preview-actions" :orientation "horizontal" :space-evenly false :spacing 6
-      (button :class "news-preview-btn primary"
-              :onclick "~/.config/eww/scripts/news-browser.sh &" "Open article")
-      (button :class "news-preview-btn"
-              :onclick "~/.local/bin/eww --config ~/.config/eww close news_preview" "Close"))))
+      (button :class "news-preview-btn primary" :hexpand true
+              :onclick "~/.config/eww/scripts/news-browser.sh &" "Open article"))))

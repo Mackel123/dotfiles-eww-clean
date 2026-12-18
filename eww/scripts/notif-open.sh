@@ -25,6 +25,13 @@ summary=$(jq -r '.summary // ""' <<<"$item")
 app=$(jq -r '.app // ""' <<<"$item")
 open_path=$(jq -r '.open_path // ""' <<<"$item")
 
+# Thunderbird notifications are produced by the mbox watcher; open the GUI
+# wrapper (it pauses the headless service while the GUI owns the profile).
+if [ "$entry_base" = "thunderbird" ] || [ "$app" = "THUNDERBIRD" ]; then
+  setsid -f "$HOME/.local/bin/thunderbird-gui" >/dev/null 2>&1 &
+  printf '%s id=%s thunderbird-gui\n' "$(date +%T)" "$id" >>"$LOG"
+  exit 0
+fi
 # News notifications open the article's left-side preview instead of an app.
 if [[ "$app" == NEWS* ]]; then
   cache="$HOME/.cache/eww-news.json"

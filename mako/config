@@ -73,3 +73,6 @@ on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id
 
 [app-name="News · 刑事"]
 on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id
+
+[app-name="Thunderbird"]
+on-button-left=exec /home/mackelguo/.config/eww/scripts/notif-open.sh $id

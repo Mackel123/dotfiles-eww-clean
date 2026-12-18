@@ -23,6 +23,10 @@
                  :visible {item.icon_path == ""})
           (label :class "notif-summary" :text {item.summary} :hexpand true :xalign 0 :limit-width 26)
           (label :class "notif-app" :text {item.app} :xalign 1 :limit-width 12))
+        (label :class "notif-otp"
+               :text {item.otp ?: ""}
+               :visible {item.otp != ""}
+               :xalign 0)
         (label :class "notif-body" :text {item.body} :wrap true :xalign 0 :limit-width 38)
         (image :class "notif-thumb" :path {item.open_path} :image-width 350 :image-height 190
                :preserve-aspect-ratio true

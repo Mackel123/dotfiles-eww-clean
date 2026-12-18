@@ -1,5 +1,5 @@
 // Thunderbird background monitoring without tray icons.
-user_pref("mail.biff.show_alert", true);
+user_pref("mail.biff.show_alert", false);
 user_pref("mail.biff.use_system_alert", true);
 user_pref("mail.biff.show_tray_icon", false);
 user_pref("mail.biff.show_tray_icon_always", false);
