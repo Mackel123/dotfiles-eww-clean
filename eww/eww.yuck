@@ -38,7 +38,8 @@
                       :width "140px"
                       :height "90%"
                       :anchor "top left")
-  (desktop_icon_grid))
+  (scroll :class "desktop-icons-scroll" :vscroll true :hscroll false :vexpand true
+    (desktop_icon_grid)))
 
 ;; 手柄数据轮询
 (defpoll gamepad_data :interval "2s"

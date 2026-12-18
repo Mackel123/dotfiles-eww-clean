@@ -294,6 +294,12 @@ def get_selected_b64_list(fallback_b64):
     return lst
 
 def open_icon_menu(b64, menu_y):
+    # Clamp icon menu to screen (the icon list can scroll inside a bounded window).
+    try:
+        screen_height = Gdk.Screen.get_default().get_height()
+        menu_y = min(int(menu_y), max(0, screen_height - 560))
+    except Exception:
+        pass
     reload_theme()
     lst = get_selected_b64_list(b64)
     lst_json = json.dumps(lst)
