@@ -2,11 +2,9 @@
 export PATH="$HOME/.local/bin:$PATH"
 id="${1:-}"
 [ -n "$id" ] || exit 0
-cache="$HOME/.cache/eww-news.json"
-[ -s "$cache" ] || exit 0
-item=$(jq -c --arg id "$id" '[.items[]? | select(.id == $id)][0] // empty' "$cache" 2>/dev/null)
-[ -n "$item" ] || exit 0
-out="$HOME/.cache/eww-news-selected.json"
-tmp="$HOME/.cache/.eww-news-selected.$$"
-printf '%s\n' "$item" > "$tmp" && mv -f "$tmp" "$out"
-eww --config "$HOME/.config/eww" open news_preview >/dev/null 2>&1 || true
+python3 "$HOME/.config/eww/scripts/news-article.py" "$id" >/dev/null 2>&1 || exit 0
+height=$(jq -r '.height // 360' "$HOME/.cache/eww-news-selected.json" 2>/dev/null)
+case "$height" in ''|*[!0-9]*) height=360 ;; esac
+eww --config "$HOME/.config/eww" close news_preview >/dev/null 2>&1 || true
+sleep 0.2
+eww --config "$HOME/.config/eww" open news_preview --size "500x${height}" >/dev/null 2>&1 || true

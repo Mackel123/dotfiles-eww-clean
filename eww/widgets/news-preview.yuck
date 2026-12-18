@@ -1,0 +1,30 @@
+(defpoll news-selected
+  :interval "2s"
+  :initial '{}'
+  "~/.config/eww/scripts/news-selected.sh")
+
+
+
+(defwidget news-preview-view []
+  (box :class "panel news-preview-panel" :orientation "vertical" :space-evenly false :vexpand true
+    (box :class "news-preview-head" :orientation "horizontal" :space-evenly false :spacing 6
+      (label :class "section-title" :text "News preview" :hexpand true :xalign 0)
+      (button :class "news-preview-close"
+              :onclick "~/.local/bin/eww --config ~/.config/eww close news_preview" "󰅖"))
+    (scroll :class "news-preview-scroll" :vscroll true :hscroll false :vexpand true
+      (box :orientation "vertical" :space-evenly false :spacing 8
+        (box :orientation "horizontal" :space-evenly false :spacing 6
+          (label :class "news-preview-category" :text {news-selected.category_label})
+          (label :class "news-preview-source" :text {news-selected.source} :hexpand true :xalign 0)
+          (label :class "news-preview-time" :text {news-selected.published_display} :xalign 1))
+        (label :class "news-preview-title" :text {news-selected.title} :wrap true :xalign 0)
+        (label :class "news-preview-body" :text {news-selected.content} :wrap true :xalign 0)
+        (label :class "news-preview-meta"
+               :text "无法抓取原文，以下为 RSS 摘要。"
+               :wrap true :xalign 0
+               :visible {news-selected.content_is_fallback})))
+    (box :class "news-preview-actions" :orientation "horizontal" :space-evenly false :spacing 6
+      (button :class "news-preview-btn primary"
+              :onclick "~/.config/eww/scripts/news-browser.sh &" "Open article")
+      (button :class "news-preview-btn"
+              :onclick "~/.local/bin/eww --config ~/.config/eww close news_preview" "Close"))))

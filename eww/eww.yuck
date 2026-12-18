@@ -342,10 +342,10 @@
 
 (include "pages/left.yuck")
 (include "pages/right.yuck")
-(include "pages/news.yuck")
+(include "widgets/news-preview.yuck")
 (defwindow news_preview
   :monitor 0
-  :geometry (geometry :x "2544px" :y "0px" :width "500px" :height "85%" :anchor "top left")
+  :geometry (geometry :x "2544px" :y "0px" :width "500px" :height "680px" :anchor "top left")
   :stacking "fg"
   :focusable "ondemand"
   :namespace "eww-news-preview"
@@ -361,25 +361,20 @@
   :visible false
   (box :class "panel" :orientation "vertical" :space-evenly false :vexpand true
     (box :class "page-switch" :orientation "horizontal" :space-evenly false :spacing 6
-      (button :class "switch-btn ${current-page == 'left' ? 'active' : ''}" :width 120
+      (button :class "switch-btn ${current-page == 'left' ? 'active' : ''}" :width 198
               :onclick "eww update current-page=left" "󰂚 Notifications")
-      (button :class "switch-btn ${current-page == 'right' ? 'active' : ''}" :width 120
+      (button :class "switch-btn ${current-page == 'right' ? 'active' : ''}" :hexpand true
               :onclick "eww update current-page=right" "󰒓 Control")
-      (button :class "switch-btn ${current-page == 'news' ? 'active' : ''}" :width 120
-              :onclick "eww update current-page=news" "󰗼 News")
       (button :class "notif-clear-all-btn nerd"
               :visible {current-page == "left" && notif-data.has_any}
               :tooltip "Clear all notifications"
-              :onclick "~/.config/eww/scripts/notif-clear.sh all" "󰆴"))
+              :onclick "~/.config/eww/scripts/notif-clear.sh all" "󰆴 Clear"))
     (box :orientation "vertical" :space-evenly false :vexpand true
          :visible {current-page == "left"}
       (left-page))
     (box :orientation "vertical" :space-evenly false :vexpand true
          :visible {current-page == "right"}
-      (right-page))
-    (box :orientation "vertical" :space-evenly false :vexpand true
-         :visible {current-page == "news"}
-      (news-page))))
+      (right-page))))
 
 
 

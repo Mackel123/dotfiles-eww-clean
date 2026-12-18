@@ -166,3 +166,33 @@
   font-size: 10px;
   padding-left: 8px;
 }
+
+/* News notifications: category border, uniform on_surface left accent. */
+.notif-item.news-politics {
+  border-top-color: $primary;
+  border-right-color: $primary;
+  border-bottom-color: $primary;
+}
+.notif-item.news-economy {
+  border-top-color: $secondary;
+  border-right-color: $secondary;
+  border-bottom-color: $secondary;
+}
+.notif-item.news-society {
+  border-top-color: $tertiary;
+  border-right-color: $tertiary;
+  border-bottom-color: $tertiary;
+}
+.notif-item.news-disaster {
+  border-top-color: $error;
+  border-right-color: $error;
+  border-bottom-color: $error;
+}
+.notif-item.news-crime {
+  border-top-color: $on_surface_variant;
+  border-right-color: $on_surface_variant;
+  border-bottom-color: $on_surface_variant;
+}
+.notif-item.news-card {
+  border-left: 3px solid $on_surface;
+}

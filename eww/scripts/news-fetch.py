@@ -318,35 +318,29 @@ def notify(items: list[dict], limit: int = 10) -> None:
     if not items:
         return
     ordered = sorted(items, key=lambda item: item.get("published", ""), reverse=True)[: max(1, int(limit or 10))]
-    counts: dict[str, int] = {}
     for item in ordered:
         label = item.get("category_label") or item.get("category") or "资讯"
-        counts[label] = counts.get(label, 0) + 1
-    summary = " · ".join(f"{label} {count}" for label, count in counts.items())
-    top = "\n".join(
-        f"• {item['title']} — {item['source']}" for item in ordered
-    )
-    body = f"{summary}\n{top}".strip()
-    title = f"新闻更新 · {len(ordered)} 条"
-    try:
-        subprocess.run(
-            [
-                "notify-send",
-                "--app-name=News",
-                "--urgency=normal",
-                "--icon=news",
-                "--expire-time=15000",
-                title,
-                body,
-            ],
-            check=False,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=10,
-        )
-        log(f"notification sent: {len(ordered)} items")
-    except Exception as exc:
-        log(f"notify failed: {exc}")
+        title = item.get("title") or "新闻"
+        body = f"{item.get('source') or label} · {label}\n{(item.get('summary') or '')[:500]}"
+        try:
+            subprocess.run(
+                [
+                    "notify-send",
+                    f"--app-name=News · {label}",
+                    "--urgency=normal",
+                    "--icon=news",
+                    "--expire-time=15000",
+                    title,
+                    body,
+                ],
+                check=False,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=10,
+            )
+        except Exception as exc:
+            log(f"notify failed: {exc}")
+    log(f"notifications sent: {len(ordered)} items")
 
 
 def fetch_cycle(config: dict, notify_now: bool = True) -> None:

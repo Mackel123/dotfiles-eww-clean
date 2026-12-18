@@ -32,6 +32,12 @@ paru -S --needed \
 ncaptura
 ```
 
+### 新闻抓取 Python 包
+
+```bash
+python3 -m pip install --user --break-system-packages beautifulsoup4 lxml googlenewsdecoder
+```
+
 ### 服务
 
 ```text
@@ -65,7 +71,7 @@ YesPlayMusic
 - 独立 Assistant、Eww AI Chat 和 DSH Web
 - 通知跳转、天气、日历、待办、音乐、下载和桌面工具
 - 壁纸、截图、文件属性、右键菜单、翻译和文件预览
-- RSS 新闻抓取、定时通知、News 页面和左侧预览
+- RSS 新闻抓取、定时分类通知和左侧全文预览
 
 ## 目录结构
 

@@ -25,10 +25,16 @@ summary=$(jq -r '.summary // ""' <<<"$item")
 app=$(jq -r '.app // ""' <<<"$item")
 open_path=$(jq -r '.open_path // ""' <<<"$item")
 
-# News digests open the Eww News page instead of focusing an application.
-if [ "$app" = "NEWS" ] || [[ "$summary" == 新闻更新* ]]; then
-  ~/.config/eww/scripts/news-panel-open.sh
-  printf '%s id=%s news-panel\n' "$(date +%T)" "$id" >>"$LOG"
+# News notifications open the article's left-side preview instead of an app.
+if [[ "$app" == NEWS* ]]; then
+  cache="$HOME/.cache/eww-news.json"
+  if [ -s "$cache" ] && [ -n "$summary" ]; then
+    news_id=$(jq -r --arg title "$summary" '[.items[]? | select(.title == $title)][0].id // empty' "$cache" 2>/dev/null)
+    if [ -n "$news_id" ]; then
+      ~/.config/eww/scripts/news-open.sh "$news_id"
+      printf '%s id=%s news-preview=%s\n' "$(date +%T)" "$id" "$news_id" >>"$LOG"
+    fi
+  fi
   exit 0
 fi
 printf '%s id=%s app=%s entry=%s action=%s\n' "$(date +%T)" "$id" "$app" "$entry" "$action" >>"$LOG"

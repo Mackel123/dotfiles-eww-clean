@@ -104,6 +104,29 @@ def main():
     used = {v.lower() for v in cache.values()}
     order = sorted(apps)
 
+    def news_class(app):
+        if not app.upper().startswith("NEWS"):
+            return ""
+        if "时政" in app:
+            return "news-politics"
+        if "经济" in app:
+            return "news-economy"
+        if "社会" in app:
+            return "news-society"
+        if "自然灾害" in app:
+            return "news-disaster"
+        if "刑事" in app:
+            return "news-crime"
+        return "news-general"
+
+    for items in buckets:
+        if isinstance(items, list):
+            for item in items:
+                if isinstance(item, dict):
+                    cls = news_class(str(item.get("app") or ""))
+                    item["is_news"] = bool(cls)
+                    item["news_class"] = cls
+
     for app in order:
         if app in cache:
             continue
