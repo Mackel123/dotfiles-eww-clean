@@ -31,7 +31,7 @@ if [[ "$app" == NEWS* ]]; then
   if [ -s "$cache" ] && [ -n "$summary" ]; then
     news_id=$(jq -r --arg title "$summary" '[.items[]? | select(.title == $title)][0].id // empty' "$cache" 2>/dev/null)
     if [ -n "$news_id" ]; then
-      y=$(python3 ~/.config/eww/scripts/news-notif-position.py "$app" 2>/dev/null || true)
+      y=$(python3 ~/.config/eww/scripts/news-notif-position.py "$id" "$app" 2>/dev/null || true)
       ~/.config/eww/scripts/news-open.sh "$news_id" "$y"
       printf '%s id=%s news-preview=%s y=%s\n' "$(date +%T)" "$id" "$news_id" "$y" >>"$LOG"
     fi

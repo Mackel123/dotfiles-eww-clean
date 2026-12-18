@@ -14,8 +14,9 @@ from gi.repository import Atspi
 
 
 def main() -> int:
-    app = sys.argv[1] if len(sys.argv) > 1 else ""
-    if not app:
+    notif_id = sys.argv[1] if len(sys.argv) > 1 else ""
+    app = sys.argv[2] if len(sys.argv) > 2 else ""
+    if not notif_id and not app:
         return 1
 
     data = json.loads(
@@ -28,18 +29,31 @@ def main() -> int:
             stderr=subprocess.DEVNULL,
         )
     )
-    groups = []
-    seen = set()
+    # Cards are rendered in this order. For a collapsed group this contains
+    # only the first card; for an expanded group Eww's helper emits all cards.
+    cards = []
     for bucket in ("today", "yesterday", "older"):
-        for item in data.get(bucket, []) or []:
-            if not (item.get("group_control") or item.get("group_count", 1) == 1):
-                continue
-            key = item.get("group_key") or item.get("app")
-            if key in seen:
-                continue
-            seen.add(key)
-            groups.append(item)
-    index = next((i for i, item in enumerate(groups) if item.get("app") == app), None)
+        cards.extend(data.get(bucket, []) or [])
+    try:
+        numeric_id = int(notif_id)
+    except (TypeError, ValueError):
+        numeric_id = None
+    index = next(
+        (i for i, item in enumerate(cards) if item.get("id") == numeric_id),
+        None,
+    )
+    if index is None:
+        # Fallback: first card of this app's group.
+        seen = set()
+        collapsed = []
+        for bucket in ("today", "yesterday", "older"):
+            for item in data.get(bucket, []) or []:
+                key = item.get("group_key") or item.get("app")
+                if key in seen:
+                    continue
+                seen.add(key)
+                collapsed.append(item)
+        index = next((i for i, item in enumerate(collapsed) if item.get("app") == app), None)
     if index is None:
         return 1
 
