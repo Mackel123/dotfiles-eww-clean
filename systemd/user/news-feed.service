@@ -1,0 +1,13 @@
+[Unit]
+Description=Fetch categorized RSS news and send Mako digest
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.config/eww/scripts/news-fetch.py
+Restart=always
+RestartSec=15
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=default.target

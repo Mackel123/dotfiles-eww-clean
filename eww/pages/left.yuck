@@ -38,7 +38,7 @@
               :onclick "~/.config/eww/scripts/notif-dismiss.sh ${item.id}" "󰅖 Dismiss")
       (button :class "na primary"
               :hexpand true
-              :visible {item.primary_action != "" || item.desktop_entry != "" || item.open_path != ""}
+              :visible {item.primary_action != "" || item.desktop_entry != "" || item.open_path != "" || item.app == "NEWS"}
               :onclick "~/.config/eww/scripts/notif-open.sh ${item.id}" "󰏌 Open"))))
 
 (defwidget notif-group [title items group]

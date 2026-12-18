@@ -24,6 +24,13 @@ entry_base=${entry%.desktop}
 summary=$(jq -r '.summary // ""' <<<"$item")
 app=$(jq -r '.app // ""' <<<"$item")
 open_path=$(jq -r '.open_path // ""' <<<"$item")
+
+# News digests open the Eww News page instead of focusing an application.
+if [ "$app" = "NEWS" ] || [[ "$summary" == 新闻更新* ]]; then
+  ~/.config/eww/scripts/news-panel-open.sh
+  printf '%s id=%s news-panel\n' "$(date +%T)" "$id" >>"$LOG"
+  exit 0
+fi
 printf '%s id=%s app=%s entry=%s action=%s\n' "$(date +%T)" "$id" "$app" "$entry" "$action" >>"$LOG"
 
 if [ -n "$open_path" ] && [ -e "$open_path" ]; then

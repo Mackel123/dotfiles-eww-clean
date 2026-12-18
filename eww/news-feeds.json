@@ -1,0 +1,53 @@
+{
+  "fetch_interval": 600,
+  "notify_interval": 600,
+  "max_items": 80,
+  "categories": {
+    "politics": {
+      "label": "时政",
+      "query": "时政 OR 政治 OR 外交 OR 政策 when:1d",
+      "feeds": []
+    },
+    "economy": {
+      "label": "经济",
+      "query": "经济 OR 金融 OR 股市 OR 央行 OR 贸易 when:1d",
+      "feeds": []
+    },
+    "society": {
+      "label": "社会",
+      "query": "社会 OR 民生 OR 教育 OR 医疗 OR 交通 when:1d",
+      "feeds": []
+    },
+    "disaster": {
+      "label": "自然灾害",
+      "query": "地震 OR 洪水 OR 台风 OR 山火 OR 暴雨 OR 灾害 when:1d",
+      "feeds": []
+    },
+    "crime": {
+      "label": "刑事",
+      "query": "刑事案件 OR 警方通报 OR 法院 OR 检察院 when:1d",
+      "feeds": []
+    }
+  },
+  "notify_items": 10,
+  "blocked_source_patterns": [
+    "大学",
+    "学院",
+    "学校",
+    "研究中心"
+  ],
+  "blocked_title_patterns": [
+    "思想政治工作",
+    "党建工作",
+    "理论学习",
+    "中心组学习",
+    "开学典礼",
+    "毕业典礼",
+    "招生",
+    "招聘",
+    "讲座",
+    "院士",
+    "论坛",
+    "研讨会"
+  ]
+}
