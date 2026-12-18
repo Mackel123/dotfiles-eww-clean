@@ -690,9 +690,9 @@ binds {
     Mod+Shift+Y hotkey-overlay-title="翻译选中文本" { spawn "ncaptura" "translate" "selection"; }
     Mod+Shift+O hotkey-overlay-title="翻译输入" { spawn "ncaptura" "translate" "input"; }
     //Screenshot
-		Print                hotkey-overlay-title="ScreenPrint"             { screenshot; }
-    Ctrl+Print           hotkey-overlay-title="FullscreenPrint"         { screenshot-screen; }
-    Alt+Print            hotkey-overlay-title="windowsScreenPrint"      { screenshot-window; }
+		Print                hotkey-overlay-title="ScreenPrint"             { screenshot show-pointer=false; }
+    Ctrl+Print           hotkey-overlay-title="FullscreenPrint"         { screenshot-screen show-pointer=false; }
+    Alt+Print            hotkey-overlay-title="windowsScreenPrint"      { screenshot-window show-pointer=false; }
     //colorpicker
 		Mod+P { spawn-sh "niri msg pick-color | wl-copy"; }
 		//Ovieview
