@@ -196,7 +196,7 @@ jq -n --slurpfile i "$TMPD/items-covers.json" --slurpfile y "$TMPD/yuri-covers.j
   '{items:$i[0],yuri:$y[0]}' > "$TMPD/final.json"
 jq '(.items, .yuri) |= map(
   .mikan = ("https://mikanani.me/Home/Search?searchstr=" + (.title | @uri))
-  | .girigiri = "https://bg.girigirilove.com/"
+  | .girigiri = ("https://ani.girigirilove.com/search?q=" + (.title | @uri))
   | .xifan = ("https://next.xifanacg.com/search?q=" + (.title | @uri))
 )' \
   "$TMPD/final.json" > "$TMPD/final-mikan.json"

@@ -78,7 +78,7 @@
         (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
           (button :class "bg-site-btn site-girigiri"
                   :tooltip "Open Girigiri"
-                  :onclick "xdg-open '${item.girigiri}'"
+                  :onclick "~/.config/eww/scripts/open-girigiri.sh '${item.girigiri}' &"
             (label :class "bg-site-label" :text "Girigiri愛動漫")))
         (box :class "bg-site-row" :orientation "horizontal" :halign "end" :hexpand false
           (button :class "bg-site-btn site-xifan"
