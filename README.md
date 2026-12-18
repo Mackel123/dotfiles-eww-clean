@@ -14,7 +14,7 @@ sudo pacman -Syu --needed \
   rofi mpv yazi qutebrowser kitty wezterm vim pcmanfm-qt \
   playerctl cava swayidle swaybg gpu-screen-recorder fcitx5 \
   slurp cliphist wl-clipboard localsend aria2 qbittorrent \
-  mpd feeluown qcm ollama
+  mpd feeluown qcm ollama thunderbird
 ```
 
 ### AUR
@@ -72,6 +72,7 @@ YesPlayMusic
 - 通知跳转、天气、日历、待办、音乐、下载和桌面工具
 - 壁纸、截图、文件属性、右键菜单、翻译和文件预览
 - RSS 新闻抓取、定时分类通知和左侧全文预览
+- Thunderbird 无托盘 headless 后台运行与新邮件系统通知
 
 ## 目录结构
 
