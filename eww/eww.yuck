@@ -1,31 +1,50 @@
 ;; 菜单设置
-(defpoll desktop_items :interval "5s" :initial "[]" "~/.config/eww/scripts/scan_desktop.py")
+(defpoll desktop_items :interval "5s" :initial "[]" "/home/mackelguo/.config/eww/scripts/scan_desktop.py")
+(defpoll desktop_items_0 :interval "5s" :initial "[]" "/home/mackelguo/.config/eww/scripts/scan_desktop.py --column 0")
+(defpoll desktop_items_1 :interval "5s" :initial "[]" "/home/mackelguo/.config/eww/scripts/scan_desktop.py --column 1")
+(defpoll desktop_items_2 :interval "5s" :initial "[]" "/home/mackelguo/.config/eww/scripts/scan_desktop.py --column 2")
+(defpoll desktop_items_3 :interval "5s" :initial "[]" "/home/mackelguo/.config/eww/scripts/scan_desktop.py --column 3")
 (defvar selected_b64 "")
 (defvar selected_list "[]")
 
+(defwidget desktop_icon [item]
+  (button :class "icon-item ${arraylength(search(selected_list, item.b64)) > 0 ? 'selected' : ''}"
+          :onclick "/home/mackelguo/.config/eww/scripts/launch.py ${item.b64} &"
+          :onmiddleclick "/home/mackelguo/.config/eww/scripts/select_helper.py toggle ${item.b64} &"
+          :onrightclick "/home/mackelguo/.config/eww/scripts/bg_menu.py icon ${item.b64} ${item.menu_x} ${item.menu_y} &"
+    (box :orientation "vertical"
+         :space-evenly false
+         :halign "center"
+      (image :class "icon-img"
+             :visible {item.icon != "" && item.icon != "null"}
+             :path "${item.icon ?: ""}"
+             :image-width 48
+             :image-height 48)
+      (label :class "icon-label"
+             :text "${item.name}"
+             :limit-width 20
+             :wrap true))))
+
+(defwidget desktop_icon_column [items]
+  (box :class "desktop-icon-column"
+       :orientation "vertical"
+       :space-evenly false
+       :width "140px"
+       :spacing 0
+    (for item in {items}
+      (desktop_icon :item item))))
+
 (defwidget desktop_icon_grid []
   (box :class "desktop-canvas"
-       :orientation "vertical"
+       :orientation "horizontal"
        :space-evenly false
        :halign "start"
        :valign "start"
-    (for item in desktop_items
-      (button :class "icon-item ${arraylength(search(selected_list, item.b64)) > 0 ? 'selected' : ''}"
-              :onclick "~/.config/eww/scripts/launch.py ${item.b64} &"
-              :onmiddleclick "~/.config/eww/scripts/select_helper.py toggle ${item.b64} &"
-              :onrightclick "~/.config/eww/scripts/bg_menu.py icon ${item.b64} ${item.menu_y} &"
-        (box :orientation "vertical"
-             :space-evenly false
-             :halign "center"
-          (image :class "icon-img"
-                 :visible {item.icon != "" && item.icon != "null"}
-                 :path "${item.icon ?: ""}"
-                 :image-width 48
-                 :image-height 48)
-          (label :class "icon-label"
-                 :text "${item.name}"
-                 :limit-width 20
-                 :wrap true))))))
+       :spacing 0
+    (desktop_icon_column :items {desktop_items_0})
+    (desktop_icon_column :items {desktop_items_1})
+    (desktop_icon_column :items {desktop_items_2})
+    (desktop_icon_column :items {desktop_items_3})))
 
 (defwindow desktop_icons
   :monitor 0
@@ -35,7 +54,7 @@
   :namespace "eww-desktop-icons"
   :geometry (geometry :x "32px"
                       :y "32px"
-                      :width "140px"
+                      :width "560px"
                       :height "90%"
                       :anchor "top left")
   (scroll :class "desktop-icons-scroll" :vscroll true :hscroll false :vexpand true
@@ -49,7 +68,7 @@
 ;; System Monitor器数据轮询
 (defpoll sys_data :interval "2s"
   :initial '{"os_name": "Arch Linux", "cpu_model": "...", "gpu_model": "...", "ram_spec": "...", "cpu_pct": 0, "cpu_bar": 0, "cpu_temp": 0, "mem_pct": 0, "mem_bar": 0, "mem_str": "0/0G", "gpu_pct": 0, "gpu_bar": 0, "gpu_watt": 0, "vram_str": "0/0G", "gpu_temp": 0, "disk_pct": 0, "disk_str": "0%", "down_str": "0K/s", "up_str": "0K/s", "has_warning": false, "warning_text": ""}'
-  `python3 ~/.config/eww/scripts/sys_monitor.py`)
+  `python3 /home/mackelguo/.config/eww/scripts/sys_monitor.py`)
 
 ;; 上半部分：手柄状态卡片（严格拦截空 icon 路径，防止Open空文件报错）
 (defwidget gamepad_card []
@@ -59,7 +78,7 @@
     (box :class "gamepad-icon"
          :halign "center"
          :visible {gamepad_data.icon != "" && gamepad_data.icon != "null"}
-      (image :path "${gamepad_data.icon ?: "~/.config/eww/assets/gamepad.png"}"
+      (image :path "${gamepad_data.icon ?: "/home/mackelguo/.config/eww/assets/gamepad.png"}"
              :image-width 200
              :image-height 200))
     (box :class "gamepad-info"
@@ -179,7 +198,7 @@
   (label :visible false :text "${gamepad_data.connected}-${is_playing}"))
 
 ;; --- 杂志风桌面挂件 ---
-(defpoll ed_info :interval "3s" :initial "{}" "~/.config/eww/scripts/editorial_info.py")
+(defpoll ed_info :interval "3s" :initial "{}" "/home/mackelguo/.config/eww/scripts/editorial_info.py")
 
 (defwidget editorial_calendar []
   (overlay :class "ed-cal-wrap"
@@ -262,7 +281,7 @@
   (editorial_dashboard))
 
 (deflisten cava_wave_img :initial "/tmp/eww_cava_0.svg"
-  "~/.config/eww/scripts/cava_wave.py")
+  "/home/mackelguo/.config/eww/scripts/cava_wave.py")
 
 (deflisten current_song :initial "No Media Playing"
   `playerctl --follow metadata --format '{{title}}' 2>/dev/null | sed -u 's/^ - $//; /^$/s/.*/No Media Playing/'`)
@@ -344,6 +363,7 @@
 (include "pages/left.yuck")
 (include "pages/right.yuck")
 (include "widgets/news-preview.yuck")
+
 (defwindow news_preview
   :monitor 0
   :geometry (geometry :x "2544px" :y "0px" :width "500px" :height "680px" :anchor "top left")
@@ -376,8 +396,3 @@
     (box :orientation "vertical" :space-evenly false :vexpand true
          :visible {current-page == "right"}
       (right-page))))
-
-
-
-
-

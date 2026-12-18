@@ -1,11 +1,21 @@
 #!/usr/bin/env python3
-import os, json, base64, configparser, gi
+import os, json, base64, configparser, gi, sys
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gio
 
 desktop_dir = os.path.expanduser("~/Desktop")
 os.makedirs(desktop_dir, exist_ok=True)
 icon_theme = Gtk.IconTheme.get_default()
+
+COLUMN_COUNT = 4
+
+# Optional: scan_desktop.py --column N returns only the Nth sprite column.
+column = None
+try:
+    if "--column" in sys.argv:
+        column = int(sys.argv[sys.argv.index("--column") + 1])
+except Exception:
+    column = None
 
 sort_file = os.path.expanduser("~/.cache/eww_sort_mode")
 sort_mode = "name"
@@ -63,6 +73,10 @@ else:
 
 items = []
 for idx, info in enumerate(raw_entries):
+    row = idx // COLUMN_COUNT
+    col = idx % COLUMN_COUNT
+    if column is not None and col != column:
+        continue
     entry = info["entry"]
     full_path = info["full_path"]
     is_dir = info["is_dir"]
@@ -82,11 +96,13 @@ for idx, info in enumerate(raw_entries):
         icon_path = resolve_icon_for_file(full_path, is_dir)
 
     b64_path = base64.b64encode(full_path.encode("utf-8")).decode("ascii")
-    menu_y = 32 + idx * 98
+    menu_y = 32 + row * 98
+    menu_x = 175 + col * 140
     items.append({
         "name": title,
         "b64": b64_path,
         "icon": icon_path,
+        "menu_x": menu_x,
         "menu_y": menu_y
     })
 

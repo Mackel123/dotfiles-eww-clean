@@ -293,11 +293,16 @@ def get_selected_b64_list(fallback_b64):
         subprocess.run(["eww", "--no-daemonize", "update", f"selected_list={json.dumps(lst)}"], stderr=subprocess.DEVNULL)
     return lst
 
-def open_icon_menu(b64, menu_y):
+def open_icon_menu(b64, menu_x, menu_y):
     # Clamp icon menu to screen (the icon list can scroll inside a bounded window).
+    menu_x = int(menu_x)
+    menu_y = int(menu_y)
     try:
-        screen_height = Gdk.Screen.get_default().get_height()
-        menu_y = min(int(menu_y), max(0, screen_height - 560))
+        screen = Gdk.Screen.get_default()
+        screen_height = screen.get_height()
+        screen_width = screen.get_width()
+        menu_y = min(menu_y, max(0, screen_height - 560))
+        menu_x = min(menu_x, max(0, screen_width - 200))
     except Exception:
         pass
     reload_theme()
@@ -332,7 +337,7 @@ def open_icon_menu(b64, menu_y):
             ("\U000f05c4", "Quick Compress (.7z)", lambda: run_and_exit([os.path.join(script_dir, "archive_tools.py"), "quick_7z", lst_json])),
             ("\U000f05c4", "Quick Compress (.rar)", lambda: run_and_exit([os.path.join(script_dir, "archive_tools.py"), "quick_rar", lst_json])),
         ])
-        create_layer_menu(None, 375, int(menu_y) + 80, sub, quit_on_close=False)
+        create_layer_menu(None, min(int(menu_x) + 200, 9999), int(menu_y) + 80, sub, quit_on_close=False)
 
     items = [
         ("\U000f03cc", "Open", lambda: run_and_exit([os.path.join(script_dir, "menu_action.py"), "open", b64])),
@@ -359,14 +364,14 @@ def open_icon_menu(b64, menu_y):
          ("\U000f0156", "Close", lambda: (close_all_popups(), Gtk.main_quit())),
     ])
 
-    create_layer_menu(None, 175, int(menu_y), items, quit_on_close=True)
+    create_layer_menu(None, int(menu_x), int(menu_y), items, quit_on_close=True)
     Gtk.main()
 
 if len(sys.argv) >= 2 and sys.argv[1] == "icon":
-    if len(sys.argv) < 4:
-        sys.stderr.write("usage: bg_menu.py icon <base64-path> <menu-y>\n")
+    if len(sys.argv) < 5:
+        sys.stderr.write("usage: bg_menu.py icon <base64-path> <menu-x> <menu-y>\n")
         sys.exit(2)
-    open_icon_menu(sys.argv[2], sys.argv[3])
+    open_icon_menu(sys.argv[2], sys.argv[3], sys.argv[4])
     sys.exit(0)
 
 def open_desktop_menu(monitor, x, y):
